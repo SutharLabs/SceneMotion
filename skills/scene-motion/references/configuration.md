@@ -2,6 +2,20 @@
 
 The plugin bundles its Node server, detached worker, fixed recipe-preview renderer and original starter recipe data. It does not bundle the MotionGraphics content tree, creative runtimes, font files or model weights. Use Node 22 or later.
 
+### One-command initialization (`scripts/init-setup.ps1`)
+
+Run the bundled PowerShell initializer to create `~/.scene-motion/{packs,channels}`, `~/SceneMotionProjects`, auto-detect local executables (`node`, `python`, `ffmpeg`, `ffprobe`, browser), write a schema-valid `~/.scene-motion/scene-motion.config.json`, and optionally extract a `MotionGraphics` setup zip or seed a channel profile from `brand/default.json` into the user store:
+
+```powershell
+# Existing workspace
+powershell -ExecutionPolicy Bypass -File scripts\init-setup.ps1 -Workspace D:\MotionGraphics -SeedChannelFromBrand
+
+# From a MotionGraphics setup zip (and optionally run its setup\setup.ps1)
+powershell -ExecutionPolicy Bypass -File scripts\init-setup.ps1 -Zip E:\Youtube\MotionGraphics-setup-2026-11-16.zip -SeedChannelFromBrand -RunWorkspaceSetup
+```
+
+Pass `-Force` to overwrite an existing config/channel file or re-extract an existing workspace directory. Personal channel profiles and logos remain in `~/.scene-motion/channels/`, never inside the plugin repository.
+
 Pack listing, starter installation, inspection, comparison, local export and recipe drafting work without MotionGraphics. Set `SCENE_MOTION_PACKS` for the store (default `~/.scene-motion/packs`) and `SCENE_MOTION_PROJECTS` for draft output (default `~/SceneMotionProjects`). A version 1 config may contain only `packsRoot` and `projectsRoot`. Store and output directories must be separate and non-overlapping. `--packs` and `--projects` override these settings.
 
 Source-backed catalogue and production commands additionally need `SCENE_MOTION_WORKSPACE`, `--workspace`, or config `sourceWorkspace`. A version 1 `scene-motion.config.json` can also specify `includePrivate`, `channelsRoot` and `runtime`; select it with `SCENE_MOTION_CONFIG` or `--config`. Config-relative paths resolve from that file; explicit values override it. A pinned source connection does not consume an unrelated cwd config unless one is explicitly selected. Pack/draft roots cannot overlap a configured source workspace.
@@ -12,7 +26,48 @@ Channel profiles live in the user's own store: `~/.scene-motion/channels/<id>/ch
 
 Channels under the content workspace's `channels/` folder are personal. They are read only when `includePrivate` is enabled, and a user-store profile with the same id replaces them. Folders starting with `_` are templates, not channels. Neither store is ever packaged into plugin, extension or content artifacts.
 
-Named workflows come from the source `workflows/workflows.json`. A workflow is listed when it names no styles or at least one visible style. Its visible skills are readable with `get_skill`. An explicit style wins, followed by a compatible channel style, then the workflow default. A channel can supply a style for a workflow with no default. Plans record the selected channel and workflow. `docs/production-recipe.md` gives the steps for a production plan, and the selected source profile can reference its own editorial instructions. Channel grounds stay with the profile and apply to styles that use the `grounds` skill.
+Named workflows come from the source `workflows/workflows.json`. A workflow is listed when it names no styles or at least one visible style. Its visible skills are readable with `get_skill`. An explicit style wins, followed by a compatible channel style, then the workflow default. A channel can supply a style for a workflow with no default. Plans record the selected channel and workflow. `docs/production-recipe.md` gives the steps for a production plan, and the selected source profile can reference its own editorial instructions. Channel grounds stay with the profile and apply to styles that use the `grounds` skill. When `workflows/workflows.json` is absent from the source workspace (such as a standalone `MotionGraphics` setup bundle), `list_workflows` returns empty without failing and all visible styles remain available directly.
+
+### Standalone MotionGraphics workspace compatibility (e.g. `2026-11-16` setup bundle)
+
+Scene Motion works directly with a restored `MotionGraphics` setup bundle even when optional files (`workflows/workflows.json`, `channels/`, `humanizer`, `script-humanize.md`, `shorts-layout.md`, `production-quality.md`, `render-quality.md`) are not yet present. In that layout:
+
+- **Tokens, formats & house voices** come from `brand/default.json` (`fps`, `formats`, `voice`: `af_heart` female default, `am_fenrir` male, `af_nicole` whisper/soothing).
+- **Audio pipeline** lives in `audio/` (`tts.py`, `beats.py`, `sfx.py`, `mix.py`, `record-voice.ps1`, opt-in `voxcpm/`). Recommended Kokoro Short command:
+
+```powershell
+uv run --project audio python audio/tts.py projects/<name>/docs/script.txt `
+  --voice af_heart --lang a --speed 1.05 --pause 0.6 --out projects/<name>/<assets|public>/vo --words
+```
+
+- **House style kits** (`.github/skills/<skill>/style.md` + `SKILL.md`):
+
+| Style ID | Engine | Scaffold command (reference) | Setup & runner |
+|---|---|---|---|
+| `tile-explainer` | `hyperframes` | `scripts\new-project.ps1 -Name <name> -Engine hyperframes -Kit explainer [-Resolution portrait]` | Complete kit; `tools\make.ps1 all` (also executable via MCP adapter) |
+| `toon-dialogue` | `remotion` | `scripts\new-project.ps1 -Name <name> -Engine remotion -Blank [-Resolution portrait]` | `.github\skills\toon-dialogue\scripts\setup.ps1 -Project <name>`, then `tools\make.ps1 audio; vo; check; snap; render; verify; thumb` |
+| `studio-3d-explainer` | `hyperframes` | `scripts\new-project.ps1 -Name <name> -Engine hyperframes -Kit explainer [-Resolution portrait]` | `.github\skills\studio-3d-explainer\scripts\setup.ps1 -Project <name> [-Model molar \| -Model none]`, then `tools\make.ps1 vo; python tools\stub3d.py` |
+| `earth-3d-explainer` | `remotion` | `scripts\new-project.ps1 -Name <name> -Engine remotion -Blank` | `.github\skills\earth-3d-explainer\scripts\setup.ps1 -Project <name>` |
+
+- **Migrating a channel from `brand/default.json`:** create a user-store profile at `~/.scene-motion/channels/<id>/channel.json` (never inside this plugin repo) with `save_channel` or `channel new`:
+
+```json
+{
+  "schemaVersion": 1,
+  "id": "my-channel",
+  "name": "My Channel",
+  "style": "tile-explainer",
+  "defaultFormat": "short",
+  "formats": {
+    "long": { "design": [1920, 1080], "export": [1920, 1080], "fps": 30 },
+    "short": { "design": [1080, 1920], "export": [1080, 1920], "fps": 30 }
+  },
+  "voice": { "name": "af_heart", "lang": "a", "speed": 1.05, "pause": 0.6 },
+  "identity": { "name": "My Channel" }
+}
+```
+
+- **Script review gate note:** the `tile-explainer` MCP adapter still requires `docs/script-review.md` for `voiceover` mode. When `humanizer` or `script-humanize.md` is missing from the workspace, record the manual prose check, final-wording claim check and note that the live source guide was absent.
 
 Run `new <name> --workflow edit-my-footage --topic <task>` or choose `source-assets` to create a workflow task without selecting a production style. These folders contain `scene-motion.workflow.json`, `docs/workflow.md`, `CREDITS.md`, and `AGENTS.md`. Open the checklist to load the source skills and perform the task. Runtime commands list and act on production plans.
 

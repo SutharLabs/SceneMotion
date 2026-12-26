@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Scene Motion Studio</title>
+<style>
+  :root {
+    --bg: var(--color-background-primary, #0f1117);
+    --bg2: var(--color-background-secondary, #171a23);
+    --bg3: var(--color-background-tertiary, #1f2430);
+    --fg: var(--color-text-primary, #eef1f5);
+    --fg2: var(--color-text-secondary, #a2acc0);
+    --fg3: var(--color-text-tertiary, #6e788d);
+    --bd: var(--color-border-primary, rgba(255,255,255,0.10));
+    --bd2: var(--color-border-secondary, rgba(255,255,255,0.18));
+    --accent: #4f7cff;
+    --accent-soft: rgba(79,124,255,0.16);
+    --ok: #16a37f;
+    --ok-soft: rgba(22,163,127,0.15);
+    --warn: #e09a1e;
+    --warn-soft: rgba(224,154,30,0.15);
+    --bad: #e0533d;
+    --bad-soft: rgba(224,83,61,0.15);
+    --radius: 10px;
+    --font: var(--font-sans, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--bd);
+    background: var(--bg2);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+  }
+  .brand-mark {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #4f7cff, #7c3aed);
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid var(--bd);
+    background: var(--bg3);
+    color: var(--fg2);
+  }
+  .pill.ok { background: var(--ok-soft); color: var(--ok); border-color: rgba(22,163,127,0.3); }
+  .pill.warn { background: var(--warn-soft); color: var(--warn); border-color: rgba(224,154,30,0.3); }
+  .pill.bad { background: var(--bad-soft); color: var(--bad); border-color: rgba(224,83,61,0.3); }
+  .pill.accent { background: var(--accent-soft); color: var(--accent); border-color: rgba(79,124,255,0.35); }
+  nav {
+    display: flex;
+    gap: 4px;
+    padding: 8px 16px 0;
+    border-bottom: 1px solid var(--bd);
+    background: var(--bg2);
+    overflow-x: auto;
+  }
+  nav button {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--fg2);
+    font: inherit;
+    font-weight: 600;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+  }
+  nav button:hover { color: var(--fg); }
+  nav button.active { color: var(--accent); border-bottom-color: var(--accent); }
+  main {
+    padding: 16px;
+    flex: 1;
+    max-width: 1160px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .grid {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+  .grid-2 {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  }
+  @media (max-width: 780px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--bd);
+    border-radius: var(--radius);
+    padding: 14px;
+  }
+  .card.clickable { cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+  .card.clickable:hover { border-color: var(--bd2); background: var(--bg3); }
+  .card.selected { border-color: var(--accent); }
+  .card h3 { margin: 0 0 6px; font-size: 13.5px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .card h4 { margin: 12px 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--fg3); }
+  .muted { color: var(--fg2); }
+  .dim { color: var(--fg3); font-size: 11.5px; }
+  .mono { font-family: var(--mono); font-size: 11.5px; }
+  .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .space { justify-content: space-between; }
+  .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+  .field label { font-size: 11.5px; color: var(--fg2); font-weight: 600; }
+  input[type="text"], input[type="number"], select, textarea {
+    width: 100%;
+    padding: 7px 9px;
+    border-radius: 7px;
+    border: 1px solid var(--bd2);
+    background: var(--bg);
+    color: var(--fg);
+    font: inherit;
+    font-size: 12.5px;
+  }
+  textarea { min-height: 60px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+  .btn {
+    appearance: none;
+    border: 1px solid var(--bd2);
+    background: var(--bg3);
+    color: var(--fg);
+    padding: 7px 12px;
+    border-radius: 7px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--accent); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover:not(:disabled) { filter: brightness(1.08); }
+  .btn.danger { background: var(--bad-soft); border-color: rgba(224,83,61,0.35); color: var(--bad); }
+  .btn.sm { padding: 4px 9px; font-size: 11.5px; }
+  .check-list { display: flex; flex-direction: column; gap: 6px; }
+  .check-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 8px;
+    border-radius: 7px;
+    background: var(--bg);
+    border: 1px solid var(--bd);
+  }
+  .toast {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    background: var(--bg3);
+    color: var(--fg);
+    border: 1px solid var(--bd2);
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    z-index: 99;
+    display: none;
+  }
+  .toast.show { display: block; }
+  .toast.err { border-color: var(--bad); color: #ffb4a8; }
+  .preview-box {
+    background: var(--bg);
+    border: 1px solid var(--bd);
+    border-radius: 8px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-height: 160px;
+    justify-content: center;
+  }
+  .preview-box img { max-width: 100%; max-height: 360px; border-radius: 6px; }
+  .log-box {
+    background: var(--bg);
+    border: 1px solid var(--bd);
+    border-radius: 8px;
+    padding: 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    white-space: pre-wrap;
+    max-height: 220px;
+    overflow: auto;
+    color: var(--fg2);
+  }
+  .kpi {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    margin-bottom: 14px;
+  }
+  .kpi .box {
+    background: var(--bg2);
+    border: 1px solid var(--bd);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+  }
+  .kpi .num { font-size: 20px; font-weight: 800; }
+  .empty { padding: 24px; text-align: center; color: var(--fg3); }
+  .code-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--bg);
+    border: 1px solid var(--bd);
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    overflow-x: auto;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="brand-mark">SM</div>
+      <span>Scene Motion Studio</span>
+    </div>
+    <div class="header-right">
+      <span id="statusBadge" class="pill warn">Connecting…</span>
+      <button class="btn sm" id="refreshBtn" title="Refresh workspace state">Refresh</button>
+    </div>
+  </header>
+
+  <nav id="tabs">
+    <button data-tab="setup" class="active">Setup &amp; Init</button>
+    <button data-tab="channels">Channels</button>
+    <button data-tab="styles">Video Styles</button>
+    <button data-tab="voices">Voices</button>
+    <button data-tab="projects">Projects &amp; Previews</button>
+  </nav>
+
+  <main id="content">
+    <div class="empty">Connecting to Scene Motion Studio server…</div>
+  </main>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+(() => {
+  // ---- Minimal MCP Apps postMessage JSON-RPC bridge ----
+  let rpcId = 1;
+  const pending = new Map();
+  let hostCapabilities = {};
+  let state = null;
+  let activeTab = "setup";
+  let selectedChannelId = null;
+  let selectedStyleId = null;
+  let selectedProjectKey = null;
+  let previewData = null; // { relPath, absPath, uri, dataUrl, kind }
+  let styleFilter = { q: "", engine: "", format: "", houseOnly: false };
+  let voicePreset = { name: "af_heart", lang: "a", speed: 1.05, pause: 0.6 };
+  let setupLogs = [];
+  let projectDraft = { name: "", topic: "", style: "tile-explainer", format: "9:16", channelId: "" };
+  let busy = false;
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  function toast(msg, isErr = false) {
+    const el = $("#toast");
+    el.textContent = msg;
+    el.className = "toast show" + (isErr ? " err" : "");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => { el.className = "toast"; }, 3600);
+  }
+
+  function applyTheme(ctx) {
+    if (!ctx) return;
+    if (ctx.theme) document.documentElement.dataset.theme = ctx.theme;
+    const vars = ctx.styles && ctx.styles.variables;
+    if (vars && typeof vars === "object") {
+      for (const [k, v] of Object.entries(vars)) {
+        if (k.startsWith("--") && typeof v === "string") {
+          document.documentElement.style.setProperty(k, v);
+        }
+      }
+    }
+  }
+
+  function rpcRequest(method, params) {
+    return new Promise((resolve, reject) => {
+      const id = rpcId++;
+      pending.set(id, { resolve, reject });
+      window.parent.postMessage({ jsonrpc: "2.0", id, method, params }, "*");
+      setTimeout(() => {
+        if (pending.has(id)) {
+          pending.delete(id);
+          reject(new Error("Request timed out: " + method));
+        }
+      }, 190000);
+    });
+  }
+
+  function rpcNotify(method, params) {
+    window.parent.postMessage({ jsonrpc: "2.0", method, params }, "*");
+  }
+
+  async function callTool(name, args = {}) {
+    const res = await rpcRequest("tools/call", { name, arguments: args });
+    if (res && res.isError) {
+      const msg = (res.content && res.content[0] && res.content[0].text) || "Tool call failed";
+      throw new Error(msg);
+    }
+    return res;
+  }
+
+  window.addEventListener("message", (event) => {
+    const msg = event.data;
+    if (!msg || msg.jsonrpc !== "2.0") return;
+
+    if (msg.id !== undefined && msg.id !== null && pending.has(msg.id)) {
+      const { resolve, reject } = pending.get(msg.id);
+      pending.delete(msg.id);
+      if (msg.error) reject(new Error(msg.error.message || "RPC error"));
+      else resolve(msg.result);
+      return;
+    }
+
+    if (msg.method === "ui/notifications/tool-result") {
+      const sc = msg.params && msg.params.structuredContent;
+      if (sc && sc.paths) {
+        state = sc;
+        render();
+      }
+    } else if (msg.method === "ui/notifications/host-context-changed") {
+      applyTheme(msg.params);
+    }
+  });
+
+  async function initBridge() {
+    try {
+      const initRes = await rpcRequest("ui/initialize", {
+        protocolVersion: "2026-01-26",
+        appInfo: { name: "Scene Motion Studio", version: "0.2.0" },
+        appCapabilities: {},
+      });
+      hostCapabilities = (initRes && initRes.hostCapabilities) || {};
+      applyTheme(initRes && initRes.hostContext);
+      rpcNotify("ui/notifications/initialized", {});
+      // Load fresh state immediately if host didn't push tool-result yet
+      if (!state) {
+        const res = await callTool("studio_get_state");
+        if (res && res.structuredContent) state = res.structuredContent;
+      }
+      render();
+    } catch (e) {
+      $("#statusBadge").textContent = "Offline";
+      $("#statusBadge").className = "pill bad";
+      $("#content").innerHTML = `<div class="card"><h3>Could not connect to MCP host</h3><p class="muted">${esc(e.message)}</p></div>`;
+    }
+  }
+
+  function setBusy(v) {
+    busy = v;
+    document.querySelectorAll("button[data-busy]").forEach((b) => { b.disabled = v; });
+  }
+
+  function fmtBytes(n) {
+    if (!n) return "0 B";
+    if (n < 1024) return n + " B";
+    if (n < 1024 * 1024) return (n / 1024).toFixed(1) + " KB";
+    return (n / (1024 * 1024)).toFixed(1) + " MB";
+  }
+
+  async function openInSidePane(uri) {
+    try {
+      const res = await rpcRequest("com.google.antigravity/toggle-aux-pane", { tabType: "fileView", uri });
+      if (res && res.isError) toast("Side pane unavailable on this view.", true);
+    } catch (e) {
+      toast("File path copied? Open locally: " + uri, true);
+    }
+  }
+
+  async function sendToChat(text) {
+    if (!hostCapabilities.message) {
+      toast("Chat messaging unavailable in global view. Open inside a conversation.", true);
+      return;
+    }
+    try {
+      await rpcRequest("ui/message", { role: "user", content: [{ type: "text", text }] });
+      toast("Sent prompt to conversation.");
+    } catch (e) {
+      toast(e.message, true);
+    }
+  }
+
+  // ---- Renderers ----
+
+  function renderHeader() {
+    const badge = $("#statusBadge");
+    if (!state) return;
+    if (state.paths.configExists && state.workspaceChecks.exists) {
+      badge.textContent = "Workspace Ready";
+      badge.className = "pill ok";
+    } else if (state.paths.configExists) {
+      badge.textContent = "Config Ready (no workspace)";
+      badge.className = "pill warn";
+    } else {
+      badge.textContent = "Needs Setup";
+      badge.className = "pill warn";
+    }
+    document.querySelectorAll("#tabs button").forEach((b) => {
+      b.classList.toggle("active", b.dataset.tab === activeTab);
+    });
+  }
+
+  function renderSetup(root) {
+    const p = state.paths;
+    const rt = state.runtime;
+    const wc = state.workspaceChecks;
+    const checkRow = (label, ok, detail) => `
+      <div class="check-item">
+        <span><strong>${esc(label)}</strong> <span class="dim mono">${esc(detail || "")}</span></span>
+        <span class="pill ${ok ? "ok" : "warn"}">${ok ? "OK" : "Missing"}</span>
+      </div>`;
+
+    root.innerHTML = `
+      <div class="kpi">
+        <div class="box"><div class="dim">Channels</div><div class="num">${state.counts.channels}</div></div>
+        <div class="box"><div class="dim">Styles</div><div class="num">${state.counts.styles} <span class="dim">(${state.counts.houseStyles} kits)</span></div></div>
+        <div class="box"><div class="dim">User Projects</div><div class="num">${state.counts.userProjects}</div></div>
+        <div class="box"><div class="dim">Ref Projects</div><div class="num">${state.counts.workspaceProjects}</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>One-Click Setup / Init</h3>
+          <p class="muted" style="margin-top:0">Configure local folders, extract a MotionGraphics setup zip (optional), detect binaries, write <span class="mono">scene-motion.config.json</span>, and seed your channel profile.</p>
+          <div class="field">
+            <label>MotionGraphics Workspace Folder (existing or target extract folder)</label>
+            <input type="text" id="setupWorkspace" value="${esc(p.sourceWorkspace || "")}" placeholder="e.g. D:\\MotionGraphics" />
+          </div>
+          <div class="field">
+            <label>Optional Setup Zip (auto-extracts on Windows)</label>
+            <input type="text" id="setupZip" placeholder="e.g. E:\\Youtube\\MotionGraphics-setup-2026-11-16.zip" />
+          </div>
+          <div class="field">
+            <label>Projects Output Folder</label>
+            <input type="text" id="setupProjects" value="${esc(p.projectsRoot)}" />
+          </div>
+          <div class="row" style="margin: 10px 0 12px;">
+            <label class="row" style="font-weight:500;cursor:pointer;"><input type="checkbox" id="setupSeed" ${state.counts.channels === 0 ? "checked" : ""} /> Seed channel from <span class="mono">brand/default.json</span></label>
+            <label class="row" style="font-weight:500;cursor:pointer;"><input type="checkbox" id="setupForce" /> Overwrite existing config</label>
+          </div>
+          <div class="row">
+            <button class="btn primary" id="runInitBtn" data-busy>Initialize Setup</button>
+            <button class="btn" id="openCfgBtn" data-busy ${p.configExists ? "" : "disabled"}>Open Config File</button>
+          </div>
+          ${setupLogs.length ? `<h4>Last Run Log</h4><div class="log-box">${esc(setupLogs.join("\n"))}</div>` : ""}
+        </div>
+
+        <div class="card">
+          <h3>Runtime &amp; Workspace Health</h3>
+          <h4>Local Binaries</h4>
+          <div class="check-list">
+            ${checkRow("Node.js", rt.node.ok, rt.node.version)}
+            ${checkRow("Python", !!rt.python, rt.python || "not on PATH")}
+            ${checkRow("FFmpeg", !!rt.ffmpeg, rt.ffmpeg || "not on PATH")}
+            ${checkRow("FFprobe", !!rt.ffprobe, rt.ffprobe || "not on PATH")}
+            ${checkRow("Browser", !!rt.browser, rt.browser || "Chrome/Edge not found")}
+          </div>
+          <h4>Workspace Files</h4>
+          <div class="check-list">
+            ${checkRow("Workspace dir", wc.exists, p.sourceWorkspace || "unset")}
+            ${checkRow("brand/default.json", wc.brand, wc.brand && state.brand ? state.brand.name : "")}
+            ${checkRow("engines.json", wc.engines, "")}
+            ${checkRow("workflows.json", wc.workflows, "optional")}
+            ${checkRow("humanizer skill", wc.humanizer, "optional")}
+          </div>
+        </div>
+      </div>
+    `;
+
+    $("#runInitBtn").onclick = async () => {
+      try {
+        setBusy(true);
+        toast("Initializing Scene Motion setup…");
+        const res = await callTool("studio_init_setup", {
+          workspace: $("#setupWorkspace").value.trim() || undefined,
+          zip: $("#setupZip").value.trim() || undefined,
+          projectsRoot: $("#setupProjects").value.trim() || undefined,
+          seedChannelFromBrand: $("#setupSeed").checked,
+          force: $("#setupForce").checked,
+        });
+        setupLogs = (res.structuredContent && res.structuredContent.logs) || ["Setup completed."];
+        if (res.structuredContent && res.structuredContent.state) state = res.structuredContent.state;
+        toast("Setup complete!");
+        render();
+      } catch (e) {
+        setupLogs = ["ERROR: " + e.message];
+        toast(e.message, true);
+        render();
+      } finally {
+        setBusy(false);
+      }
+    };
+
+    const openCfg = $("#openCfgBtn");
+    if (openCfg && p.configExists) {
+      openCfg.onclick = () => openInSidePane("file:///" + p.configPath.replace(/\\/g, "/").replace(/^\/+/, ""));
+    }
+  }
+
+  function renderChannels(root) {
+    const channels = state.channels || [];
+    const current = channels.find((c) => c.id === selectedChannelId)?.profile || null;
+    const styleOptions = (state.styles.length ? state.styles : [
+      { id: "tile-explainer", title: "Tile explainer" },
+      { id: "toon-dialogue", title: "Toon dialogue" },
+      { id: "studio-3d-explainer", title: "Studio 3D explainer" },
+      { id: "earth-3d-explainer", title: "Earth 3D explainer" },
+    ]).map((s) => `<option value="${esc(s.id)}" ${(current?.style || "tile-explainer") === s.id ? "selected" : ""}>${esc(s.title)} (${esc(s.id)})</option>`).join("");
+
+    const voiceOptions = state.voices.map((v) =>
+      `<option value="${esc(v.id)}" ${(current?.voice?.name || "af_heart") === v.id ? "selected" : ""}>${esc(v.id)} — ${esc(v.gender)} (${esc(v.grade)})${v.house ? " ★" : ""}</option>`
+    ).join("");
+
+    root.innerHTML = `
+      <div class="grid-2">
+        <div class="card">
+          <div class="row space" style="margin-bottom:10px">
+            <h3 style="margin:0">Channels (${channels.length})</h3>
+            <div class="row">
+              ${state.brand ? `<button class="btn sm" id="seedBrandBtn" data-busy>Seed from Brand</button>` : ""}
+              <button class="btn sm primary" id="newChannelBtn">+ New</button>
+            </div>
+          </div>
+          ${channels.length === 0 ? `<div class="empty">No channels yet. Click <strong>+ New</strong>${state.brand ? " or <strong>Seed from Brand</strong>" : ""}.</div>` : `
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              ${channels.map((c) => `
+                <div class="card clickable ${selectedChannelId === c.id ? "selected" : ""}" data-ch="${esc(c.id)}" style="padding:10px 12px;">
+                  <div class="row space">
+                    <strong>${esc(c.profile.name)}</strong>
+                    <span class="pill accent">${esc(c.profile.style)}</span>
+                  </div>
+                  <div class="dim mono" style="margin-top:3px;">${esc(c.id)} · ${esc(c.profile.defaultFormat || "short")} · ${esc(c.profile.voice?.name || "af_heart")}</div>
+                </div>
+              `).join("")}
+            </div>
+          `}
+        </div>
+
+        <div class="card">
+          <h3>${current ? "Edit Channel: " + esc(current.name) : "Create Channel Profile"}</h3>
+          <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="field"><label>Channel ID (kebab-case)</label><input type="text" id="chId" value="${esc(current?.id || "")}" placeholder="my-channel" /></div>
+            <div class="field"><label>Display Name</label><input type="text" id="chName" value="${esc(current?.name || "")}" placeholder="My Channel" /></div>
+          </div>
+          <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="field"><label>Default Style</label><select id="chStyle">${styleOptions}</select></div>
+            <div class="field"><label>Default Format</label>
+              <select id="chFormat">
+                <option value="short" ${(current?.defaultFormat || "short") === "short" ? "selected" : ""}>Short (9:16)</option>
+                <option value="long" ${current?.defaultFormat === "long" ? "selected" : ""}>Long (16:9)</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid" style="grid-template-columns:1.6fr 0.7fr 0.7fr;gap:10px;">
+            <div class="field"><label>Kokoro Voice</label><select id="chVoice">${voiceOptions}</select></div>
+            <div class="field"><label>Speed</label><input type="number" id="chSpeed" step="0.05" min="0.5" max="2" value="${esc(current?.voice?.speed ?? 1.05)}" /></div>
+            <div class="field"><label>Pause (s)</label><input type="number" id="chPause" step="0.1" min="0" max="5" value="${esc(current?.voice?.pause ?? 0.6)}" /></div>
+          </div>
+          <div class="field"><label>Logo Path (recorded only, not copied)</label><input type="text" id="chLogo" value="${esc(current?.identity?.logo || "")}" placeholder="D:\\path\\to\\logo.png" /></div>
+          <div class="field"><label>Description</label><textarea id="chDesc" placeholder="What this channel publishes…">${esc(current?.description || "")}</textarea></div>
+          <div class="row space">
+            <div class="row">
+              <button class="btn primary" id="saveChBtn" data-busy>Save Channel</button>
+              ${current ? `<button class="btn danger" id="delChBtn" data-busy>Delete</button>` : ""}
+            </div>
+            <span class="dim">Stored in <span class="mono">~/.scene-motion/channels/</span></span>
+          </div>
+        </div>
+      </div>
+    `;
+
+    root.querySelectorAll("[data-ch]").forEach((el) => {
+      el.onclick = () => { selectedChannelId = el.dataset.ch; render(); };
+    });
+    $("#newChannelBtn").onclick = () => { selectedChannelId = null; render(); };
+    const seedBtn = $("#seedBrandBtn");
+    if (seedBtn) {
+      seedBtn.onclick = async () => {
+        try {
+          setBusy(true);
+          const res = await callTool("studio_seed_channel_from_brand", {});
+          state = res.structuredContent.state;
+          selectedChannelId = res.structuredContent.id;
+          toast(res.structuredContent.message || "Seeded channel.");
+          render();
+        } catch (e) { toast(e.message, true); } finally { setBusy(false); }
+      };
+    }
+    $("#saveChBtn").onclick = async () => {
+      try {
+        setBusy(true);
+        const profile = {
+          schemaVersion: 1,
+          id: $("#chId").value.trim(),
+          name: $("#chName").value.trim(),
+          style: $("#chStyle").value,
+          defaultFormat: $("#chFormat").value,
+          description: $("#chDesc").value.trim() || undefined,
+          voice: {
+            name: $("#chVoice").value,
+            lang: (state.voices.find((v) => v.id === $("#chVoice").value)?.lang) || "a",
+            speed: Number($("#chSpeed").value) || 1.05,
+            pause: Number($("#chPause").value) || 0.6,
+          },
+          identity: {
+            name: $("#chName").value.trim(),
+            ...($("#chLogo").value.trim() ? { logo: $("#chLogo").value.trim() } : {}),
+          },
+          formats: {
+            long: { design: [1920, 1080], export: [1920, 1080], fps: 30 },
+            short: { design: [1080, 1920], export: [1080, 1920], fps: 30 },
+          },
+          private: true,
+        };
+        const res = await callTool("studio_save_channel", { profile });
+        state = res.structuredContent.state;
+        selectedChannelId = res.structuredContent.id;
+        toast("Channel saved!");
+        render();
+      } catch (e) { toast(e.message, true); } finally { setBusy(false); }
+    };
+    const delBtn = $("#delChBtn");
+    if (delBtn) {
+      delBtn.onclick = async () => {
+        try {
+          setBusy(true);
+          const res = await callTool("studio_delete_channel", { id: current.id });
+          state = res.structuredContent.state;
+          selectedChannelId = null;
+          toast("Channel deleted.");
+          render();
+        } catch (e) { toast(e.message, true); } finally { setBusy(false); }
+      };
+    }
+  }
+
+  function renderStyles(root) {
+    const engines = [...new Set(state.styles.map((s) => s.engine))].sort();
+    const filtered = state.styles.filter((s) => {
+      if (styleFilter.houseOnly && !s.isHouse) return false;
+      if (styleFilter.engine && s.engine !== styleFilter.engine) return false;
+      if (styleFilter.format && !s.formats.includes(styleFilter.format)) return false;
+      if (styleFilter.q) {
+        const hay = (s.id + " " + s.title + " " + s.bestFor).toLowerCase();
+        if (!hay.includes(styleFilter.q.toLowerCase())) return false;
+      }
+      return true;
+    });
+    const detail = state.styles.find((s) => s.id === selectedStyleId) || filtered[0] || null;
+
+    root.innerHTML = `
+      <div class="card" style="margin-bottom:12px;">
+        <div class="row">
+          <input type="text" id="stQ" value="${esc(styleFilter.q)}" placeholder="Search styles…" style="max-width:240px;" />
+          <select id="stEng" style="max-width:150px;">
+            <option value="">All engines</option>
+            ${engines.map((e) => `<option value="${esc(e)}" ${styleFilter.engine === e ? "selected" : ""}>${esc(e)}</option>`).join("")}
+          </select>
+          <select id="stFmt" style="max-width:130px;">
+            <option value="">All formats</option>
+            ${["16:9", "9:16", "1:1", "4:5"].map((f) => `<option value="${f}" ${styleFilter.format === f ? "selected" : ""}>${f}</option>`).join("")}
+          </select>
+          <label class="row" style="cursor:pointer;"><input type="checkbox" id="stHouse" ${styleFilter.houseOnly ? "checked" : ""} /> House kits only</label>
+          <span class="dim" style="margin-left:auto;">${filtered.length} / ${state.styles.length} styles</span>
+        </div>
+      </div>
+
+      ${!state.styles.length ? `<div class="card empty">No styles found. Configure your MotionGraphics workspace in <strong>Setup &amp; Init</strong>.</div>` : `
+      <div class="grid-2">
+        <div style="display:flex;flex-direction:column;gap:8px;max-height:70vh;overflow:auto;">
+          ${filtered.map((s) => `
+            <div class="card clickable ${detail?.id === s.id ? "selected" : ""}" data-st="${esc(s.id)}" style="padding:10px 12px;">
+              <div class="row space">
+                <strong>${esc(s.title)}</strong>
+                <div class="row">
+                  ${s.isHouse ? `<span class="pill ok">Kit</span>` : ""}
+                  <span class="pill">${esc(s.engine)}</span>
+                </div>
+              </div>
+              <div class="dim" style="margin-top:3px;">${esc(s.bestFor)}</div>
+              <div class="dim mono" style="margin-top:4px;">${s.formats.join(" · ")}</div>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="card">
+          ${detail ? `
+            <div class="row space">
+              <h3 style="margin:0">${esc(detail.title)}</h3>
+              <button class="btn sm primary" id="useStyleBtn">New Project with Style</button>
+            </div>
+            <div class="row" style="margin:8px 0;">
+              ${detail.isHouse ? `<span class="pill ok">House Kit</span>` : `<span class="pill">General Card</span>`}
+              <span class="pill accent">${esc(detail.engine)}</span>
+              ${detail.formats.map((f) => `<span class="pill">${esc(f)}</span>`).join("")}
+            </div>
+            <p class="muted">${esc(detail.bestFor)}</p>
+            ${detail.reference ? `<div class="dim"><strong>Reference:</strong> <span class="mono">${esc(detail.reference)}</span></div>` : ""}
+            ${detail.scaffold ? `<h4>Scaffold Command</h4><div class="code-bar"><span>${esc(detail.scaffold)}</span></div>` : ""}
+            ${detail.setup && detail.setup !== "none" ? `<h4>Setup</h4><div class="code-bar"><span>${esc(detail.setup)}</span></div>` : ""}
+            <h4>Card Notes</h4>
+            <div class="log-box" style="max-height:300px;white-space:pre-wrap;font-family:var(--font);font-size:12px;">${esc(detail.body)}</div>
+          ` : `<div class="empty">Select a style to inspect.</div>`}
+        </div>
+      </div>`}
+    `;
+
+    $("#stQ").oninput = (e) => { styleFilter.q = e.target.value; render(); $("#stQ").focus(); };
+    $("#stEng").onchange = (e) => { styleFilter.engine = e.target.value; render(); };
+    $("#stFmt").onchange = (e) => { styleFilter.format = e.target.value; render(); };
+    $("#stHouse").onchange = (e) => { styleFilter.houseOnly = e.target.checked; render(); };
+    root.querySelectorAll("[data-st]").forEach((el) => {
+      el.onclick = () => { selectedStyleId = el.dataset.st; render(); };
+    });
+    const useBtn = $("#useStyleBtn");
+    if (useBtn && detail) {
+      useBtn.onclick = () => {
+        projectDraft.style = detail.id;
+        projectDraft.format = detail.formats.includes("9:16") ? "9:16" : detail.formats[0];
+        activeTab = "projects";
+        render();
+      };
+    }
+  }
+
+  function renderVoices(root) {
+    const cmd = `uv run --project audio python audio/tts.py projects/<name>/docs/script.txt --voice ${voicePreset.name} --lang ${voicePreset.lang} --speed ${voicePreset.speed} --pause ${voicePreset.pause} --out projects/<name>/assets/vo --words`;
+    root.innerHTML = `
+      <div class="grid-2">
+        <div class="card">
+          <h3>Kokoro Voice Catalog</h3>
+          <p class="muted" style="margin-top:0">Local Apache-2.0 voices. House defaults match <span class="mono">brand/default.json</span>.</p>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            ${state.voices.map((v) => `
+              <div class="card clickable ${voicePreset.name === v.id ? "selected" : ""}" data-voice="${esc(v.id)}" data-lang="${esc(v.lang)}" style="padding:9px 12px;">
+                <div class="row space">
+                  <span><strong>${esc(v.id)}</strong> <span class="dim">${esc(v.gender)} · ${esc(v.note)}</span></span>
+                  <div class="row">
+                    ${v.house ? `<span class="pill ok">${esc(v.house)}</span>` : ""}
+                    <span class="pill">Grade ${esc(v.grade)}</span>
+                  </div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Preset Configurator</h3>
+          <div class="field"><label>Selected Voice</label><input type="text" value="${esc(voicePreset.name)} (lang: ${esc(voicePreset.lang)})" readonly /></div>
+          <div class="field">
+            <label>Speed: <strong>${voicePreset.speed}x</strong> <span class="dim">(1.0–1.15 suits explainers)</span></label>
+            <input type="range" id="vSpeed" min="0.7" max="1.4" step="0.05" value="${voicePreset.speed}" />
+          </div>
+          <div class="field">
+            <label>Sentence Pause: <strong>${voicePreset.pause}s</strong> <span class="dim">(0.6s recommended for Shorts)</span></label>
+            <input type="range" id="vPause" min="0" max="1.5" step="0.1" value="${voicePreset.pause}" />
+          </div>
+          <h4>CLI Command</h4>
+          <div class="code-bar"><span>${esc(cmd)}</span></div>
+          ${state.channels.length ? `
+            <h4>Apply Preset to Channel</h4>
+            <div class="row">
+              <select id="applyChSel" style="max-width:220px;">
+                ${state.channels.map((c) => `<option value="${esc(c.id)}">${esc(c.profile.name)}</option>`).join("")}
+              </select>
+              <button class="btn primary" id="applyVoiceBtn" data-busy>Apply to Channel</button>
+            </div>
+          ` : `<p class="dim">Create a channel first to save this preset directly.</p>`}
+        </div>
+      </div>
+    `;
+    root.querySelectorAll("[data-voice]").forEach((el) => {
+      el.onclick = () => {
+        voicePreset.name = el.dataset.voice;
+        voicePreset.lang = el.dataset.lang;
+        render();
+      };
+    });
+    $("#vSpeed").oninput = (e) => { voicePreset.speed = Number(e.target.value); render(); };
+    $("#vPause").oninput = (e) => { voicePreset.pause = Number(e.target.value); render(); };
+    const applyBtn = $("#applyVoiceBtn");
+    if (applyBtn) {
+      applyBtn.onclick = async () => {
+        const id = $("#applyChSel").value;
+        const existing = state.channels.find((c) => c.id === id)?.profile;
+        if (!existing) return;
+        try {
+          setBusy(true);
+          const updated = { ...existing, voice: { ...voicePreset } };
+          const res = await callTool("studio_save_channel", { profile: updated });
+          state = res.structuredContent.state;
+          toast(`Updated voice for '${existing.name}'.`);
+          render();
+        } catch (e) { toast(e.message, true); } finally { setBusy(false); }
+      };
+    }
+  }
+
+  function renderProjects(root) {
+    const projects = state.projects || [];
+    const proj = projects.find((p) => `${p.origin}:${p.name}` === selectedProjectKey) || projects[0] || null;
+    const styleOptions = (state.styles.length ? state.styles : [
+      { id: "tile-explainer", title: "Tile explainer" },
+      { id: "toon-dialogue", title: "Toon dialogue" },
+      { id: "studio-3d-explainer", title: "Studio 3D explainer" },
+      { id: "earth-3d-explainer", title: "Earth 3D explainer" },
+    ]).map((s) => `<option value="${esc(s.id)}" ${projectDraft.style === s.id ? "selected" : ""}>${esc(s.title)}</option>`).join("");
+
+    root.innerHTML = `
+      <div class="card" style="margin-bottom:12px;">
+        <h3 style="margin-bottom:8px;">Create New Project</h3>
+        <div class="grid" style="grid-template-columns:1fr 1.6fr 1fr 0.7fr 1fr auto;gap:8px;align-items:end;">
+          <div class="field" style="margin:0"><label>Name</label><input type="text" id="npName" value="${esc(projectDraft.name)}" placeholder="my-video" /></div>
+          <div class="field" style="margin:0"><label>Topic</label><input type="text" id="npTopic" value="${esc(projectDraft.topic)}" placeholder="How hash maps work in 60s" /></div>
+          <div class="field" style="margin:0"><label>Style</label><select id="npStyle">${styleOptions}</select></div>
+          <div class="field" style="margin:0"><label>Format</label><select id="npFmt"><option value="9:16" ${projectDraft.format === "9:16" ? "selected" : ""}>9:16</option><option value="16:9" ${projectDraft.format === "16:9" ? "selected" : ""}>16:9</option></select></div>
+          <div class="field" style="margin:0"><label>Channel</label><select id="npCh"><option value="">None</option>${state.channels.map((c) => `<option value="${esc(c.id)}" ${projectDraft.channelId === c.id ? "selected" : ""}>${esc(c.profile.name)}</option>`).join("")}</select></div>
+          <button class="btn primary" id="createProjBtn" data-busy>Create</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div style="display:flex;flex-direction:column;gap:8px;max-height:65vh;overflow:auto;">
+          ${projects.length === 0 ? `<div class="card empty">No projects found yet.</div>` : projects.map((p) => {
+            const key = `${p.origin}:${p.name}`;
+            return `
+              <div class="card clickable ${proj && `${proj.origin}:${proj.name}` === key ? "selected" : ""}" data-proj="${esc(key)}" style="padding:10px 12px;">
+                <div class="row space">
+                  <strong>${esc(p.name)}</strong>
+                  <span class="pill ${p.origin === "user" ? "accent" : ""}">${p.origin === "user" ? "Project" : "Reference"}</span>
+                </div>
+                <div class="dim" style="margin-top:3px;">${esc(p.title)}</div>
+                <div class="dim mono" style="margin-top:4px;">${esc(p.style)} · ${esc(p.format)} · ${p.counts.videos} video · ${p.counts.thumbnails} thumb · ${p.counts.stills} still</div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="card">
+          ${proj ? `
+            <div class="row space">
+              <h3 style="margin:0">${esc(proj.name)}</h3>
+              <div class="row">
+                <button class="btn sm" id="openProjFolderBtn">Open Folder</button>
+                <button class="btn sm primary" id="askAgentBtn">Plan in Chat</button>
+              </div>
+            </div>
+            <div class="dim mono" style="margin:6px 0 10px;">${esc(proj.style)} · ${esc(proj.engine)} · ${esc(proj.format)}</div>
+
+            <h4>Preview Viewer</h4>
+            <div class="preview-box">
+              ${previewData && previewData.dataUrl ? `
+                <img src="${previewData.dataUrl}" alt="${esc(previewData.relPath)}" />
+                <div class="dim mono">${esc(previewData.relPath)}</div>
+              ` : `<span class="dim">Click a thumbnail or still below to preview inline, or open an MP4 in the side pane.</span>`}
+            </div>
+
+            ${proj.videos.length ? `<h4>Rendered Videos (${proj.videos.length})</h4>
+              <div class="check-list">
+                ${proj.videos.map((v) => `
+                  <div class="check-item">
+                    <span class="mono">${esc(v.relPath)} <span class="dim">(${fmtBytes(v.size)})</span></span>
+                    <button class="btn sm" data-open-uri="${esc(v.uri)}">Open</button>
+                  </div>
+                `).join("")}
+              </div>` : ""}
+
+            ${proj.thumbnails.length ? `<h4>Thumbnails (${proj.thumbnails.length})</h4>
+              <div class="row">
+                ${proj.thumbnails.map((t) => `<button class="btn sm" data-img="${esc(t.absPath)}" data-rel="${esc(t.relPath)}">${esc(t.name)}</button>`).join("")}
+              </div>` : ""}
+
+            ${proj.stills.length ? `<h4>Stills / Snapshots (${proj.stills.length})</h4>
+              <div class="row">
+                ${proj.stills.slice(0, 12).map((s) => `<button class="btn sm" data-img="${esc(s.absPath)}" data-rel="${esc(s.relPath)}">${esc(s.name)}</button>`).join("")}
+              </div>` : ""}
+          ` : `<div class="empty">Select a project to inspect its media and previews.</div>`}
+        </div>
+      </div>
+    `;
+
+    root.querySelectorAll("[data-proj]").forEach((el) => {
+      el.onclick = () => { selectedProjectKey = el.dataset.proj; previewData = null; render(); };
+    });
+    root.querySelectorAll("[data-open-uri]").forEach((el) => {
+      el.onclick = () => openInSidePane(el.dataset.openUri);
+    });
+    root.querySelectorAll("[data-img]").forEach((el) => {
+      el.onclick = async () => {
+        try {
+          const res = await callTool("studio_read_media_preview", { absPath: el.dataset.img });
+          previewData = { relPath: el.dataset.rel, dataUrl: res.structuredContent.dataUrl };
+          render();
+        } catch (e) { toast(e.message, true); }
+      };
+    });
+    const openDirBtn = $("#openProjFolderBtn");
+    if (openDirBtn && proj) openDirBtn.onclick = () => openInSidePane(proj.uri);
+    const askBtn = $("#askAgentBtn");
+    if (askBtn && proj) askBtn.onclick = () => sendToChat(`Continue working on the Scene Motion project "${proj.name}" (${proj.style}, ${proj.format}). Topic: ${proj.title}`);
+
+    $("#createProjBtn").onclick = async () => {
+      projectDraft = {
+        name: $("#npName").value.trim(),
+        topic: $("#npTopic").value.trim(),
+        style: $("#npStyle").value,
+        format: $("#npFmt").value,
+        channelId: $("#npCh").value,
+      };
+      try {
+        setBusy(true);
+        const res = await callTool("studio_create_project", {
+          name: projectDraft.name,
+          topic: projectDraft.topic,
+          style: projectDraft.style,
+          format: projectDraft.format,
+          channelId: projectDraft.channelId || undefined,
+        });
+        state = res.structuredContent.state;
+        selectedProjectKey = `user:${res.structuredContent.name}`;
+        projectDraft.name = "";
+        projectDraft.topic = "";
+        previewData = null;
+        toast(`Created project '${res.structuredContent.name}'!`);
+        render();
+      } catch (e) { toast(e.message, true); } finally { setBusy(false); }
+    };
+  }
+
+  function render() {
+    renderHeader();
+    if (!state) return;
+    const root = $("#content");
+    if (activeTab === "setup") renderSetup(root);
+    else if (activeTab === "channels") renderChannels(root);
+    else if (activeTab === "styles") renderStyles(root);
+    else if (activeTab === "voices") renderVoices(root);
+    else if (activeTab === "projects") renderProjects(root);
+  }
+
+  // ---- Wire global controls ----
+  document.querySelectorAll("#tabs button").forEach((b) => {
+    b.onclick = () => { activeTab = b.dataset.tab; render(); };
+  });
+  $("#refreshBtn").onclick = async () => {
+    try {
+      const res = await callTool("studio_get_state");
+      if (res && res.structuredContent) state = res.structuredContent;
+      toast("Refreshed.");
+      render();
+    } catch (e) { toast(e.message, true); }
+  };
+
+  initBridge();
+})();
+</script>
+</body>
+</html>

@@ -5,6 +5,12 @@
       "args": [
         "${CLAUDE_PLUGIN_ROOT}/server/server.js"
       ]
+    },
+    "scene-motion-studio": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/server/studio-ui.mjs"
+      ]
     }
   }
 }

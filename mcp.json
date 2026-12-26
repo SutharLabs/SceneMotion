@@ -7,6 +7,13 @@
       "args": [
         "${CURSOR_PLUGIN_ROOT}/server/server.js"
       ]
+    },
+    "scene-motion-studio": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${CURSOR_PLUGIN_ROOT}/server/studio-ui.mjs"
+      ]
     }
   }
 }
