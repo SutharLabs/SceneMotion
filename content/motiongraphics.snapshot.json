@@ -1,0 +1,617 @@
+{
+    "schemaVersion":  1,
+    "source":  "../MotionGraphics",
+    "syncedAt":  "2026-12-27T08:26:30Z",
+    "files":  2571,
+    "bytes":  235236628,
+    "excluded":  {
+                     "directoryNamesAnywhere":  [
+                                                    "node_modules",
+                                                    ".venv",
+                                                    "__pycache__",
+                                                    ".pytest_cache",
+                                                    ".mypy_cache",
+                                                    ".git",
+                                                    ".hyperframes",
+                                                    ".remotion",
+                                                    ".cache"
+                                                ],
+                     "paths":  [
+                                   "projects",
+                                   "vendor",
+                                   "temp",
+                                   ".scratch",
+                                   "work",
+                                   "docs\\references",
+                                   "docs\\maintenance",
+                                   "audio\\my-voice",
+                                   "audio\\voice-samples",
+                                   "assets\\channel",
+                                   "assets\\dental",
+                                   "plugin",
+                                   "engines\\remotion\\out"
+                               ],
+                     "files":  [
+                                   "faceless-shorts-skill.zip",
+                                   "shadow-puppet-kit.zip",
+                                   "*.pyc",
+                                   "Thumbs.db",
+                                   ".DS_Store",
+                                   "*.local.json",
+                                   "*.log"
+                               ],
+                     "channelOwned":  "channels/\u003cid\u003e/, .github/skills/\u003crules\u003e/ and any path naming a channel id (from channels/*/channel.json)",
+                     "runtime":  "vendor/ clones and dependency folders that scripts/setup.ps1 creates here are kept by the sync, never scanned, counted or staged",
+                     "privacyGate":  "channel ids and names, project folder names, render nodes, user name, user-profile paths, private IP and MAC addresses"
+                 },
+    "skills":  {
+                   "total":  70,
+                   "house":  19,
+                   "thirdParty":  51,
+                   "needsReview":  [
+
+                                   ],
+                   "list":  [
+                                {
+                                    "name":  "3d-asset-production",
+                                    "group":  "workflow",
+                                    "origin":  "house",
+                                    "licence":  "house",
+                                    "thirdParty":  false,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "3d-cartoon-whatif",
+                                    "group":  "house-style",
+                                    "origin":  "house",
+                                    "licence":  "house",
+                                    "thirdParty":  false,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "3d-toy",
+                                    "group":  "house-style",
+                                    "origin":  "house",
+                                    "licence":  "house",
+                                    "thirdParty":  false,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "3d-toy-character",
+                                    "group":  "style-pack",
+                                    "origin":  "PHANTOMTONYT/motion-design-skills (MIT)",
+                                    "licence":  "MIT",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "animation-principles",
+                                    "group":  "craft",
+                                    "origin":  "iart-ai/motion-design-skills (MIT)",
+                                    "licence":  "MIT",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "asset-sourcing",
+                                    "group":  "workflow",
+                                    "origin":  "house",
+                                    "licence":  "house",
+                                    "thirdParty":  false,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "camera-3d-captions",
+                                    "group":  "style-pack",
+                                    "origin":  "heygen-com/hyperframes-community-skills (Apache-2.0)",
+                                    "licence":  "Apache-2.0",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "canvas-story-kit",
+                                    "group":  "house-style",
+                                    "origin":  "house",
+                                    "licence":  "house",
+                                    "thirdParty":  false,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "cinematic-assembly-short",
+                                    "group":  "workflow",
+                                    "origin":  "house",
+                                    "licence":  "house",
+                                    "thirdParty":  false,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "color-motion",
+                                    "group":  "craft",
+                                    "origin":  "iart-ai/motion-design-skills (MIT)",
+                                    "licence":  "MIT",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "data-story-charts",
+                                    "group":  "style-pack",
+                                    "origin":  "PHANTOMTONYT/motion-design-skills (MIT)",
+                                    "licence":  "MIT",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "documentary-story",
+                                    "group":  "house-style",
+                                    "origin":  "house",
+                                    "licence":  "house",
+                                    "thirdParty":  false,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "earth-3d-explainer",
+                                    "group":  "house-style",
+                                    "origin":  "house",
+                                    "licence":  "house",
+                                    "thirdParty":  false,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "explainer-kit",
+                                    "group":  "house-style",
+                                    "origin":  "house",
+                                    "licence":  "house",
+                                    "thirdParty":  false,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "figma",
+                                    "group":  "engine-hyperframes",
+                                    "origin":  "heygen-com/hyperframes (Apache-2.0)",
+                                    "licence":  "Apache-2.0",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "footage-editor",
+                                    "group":  "workflow",
+                                    "origin":  "house",
+                                    "licence":  "house",
+                                    "thirdParty":  false,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "grounds",
+                                    "group":  "craft",
+                                    "origin":  "house",
+                                    "licence":  "house",
+                                    "thirdParty":  false,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "hand-drawn-cartoon",
+                                    "group":  "style-pack",
+                                    "origin":  "PHANTOMTONYT/motion-design-skills (MIT)",
+                                    "licence":  "MIT",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "humanizer",
+                                    "group":  "craft",
+                                    "origin":  "blader/humanizer (MIT)",
+                                    "licence":  "MIT",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "hyperframes",
+                                    "group":  "engine-hyperframes",
+                                    "origin":  "heygen-com/hyperframes (Apache-2.0)",
+                                    "licence":  "Apache-2.0",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "hyperframes-cli",
+                                    "group":  "engine-hyperframes",
+                                    "origin":  "heygen-com/hyperframes (Apache-2.0)",
+                                    "licence":  "Apache-2.0",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "hyperframes-registry",
+                                    "group":  "engine-hyperframes",
+                                    "origin":  "heygen-com/hyperframes (Apache-2.0)",
+                                    "licence":  "Apache-2.0",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "kinetic-typography",
+                                    "group":  "style-pack",
+                                    "origin":  "PHANTOMTONYT/motion-design-skills (MIT)",
+                                    "licence":  "MIT",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "media-use",
+                                    "group":  "engine-hyperframes",
+                                    "origin":  "heygen-com/hyperframes (Apache-2.0)",
+                                    "licence":  "Apache-2.0",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "motion-art-direction",
+                                    "group":  "craft",
+                                    "origin":  "iart-ai/motion-design-skills (MIT)",
+                                    "licence":  "MIT",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "motionmaxxing",
+                                    "group":  "style-pack",
+                                    "origin":  "Tejashmakwana/motionmaxxing (Apache-2.0)",
+                                    "licence":  "Apache-2.0",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "papercut-explainer",
+                                    "group":  "house-style",
+                                    "origin":  "house",
+                                    "licence":  "house",
+                                    "thirdParty":  false,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "pixelfx",
+                                    "group":  "style-pack",
+                                    "origin":  "patch-gg/pixelfx",
+                                    "licence":  "MIT",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "production-handoff",
+                                    "group":  "workflow",
+                                    "origin":  "house",
+                                    "licence":  "house",
+                                    "thirdParty":  false,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "remote-render",
+                                    "group":  "workflow",
+                                    "origin":  "house",
+                                    "licence":  "house",
+                                    "thirdParty":  false,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "remotion-best-practices",
+                                    "group":  "engine-remotion",
+                                    "origin":  "remotion-dev/skills",
+                                    "licence":  "Covered by the repository owner\u0027s Remotion licence",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "remotion-captions",
+                                    "group":  "engine-remotion",
+                                    "origin":  "remotion-dev/skills",
+                                    "licence":  "Covered by the repository owner\u0027s Remotion licence",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "remotion-create",
+                                    "group":  "engine-remotion",
+                                    "origin":  "remotion-dev/skills",
+                                    "licence":  "Covered by the repository owner\u0027s Remotion licence",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "remotion-docs",
+                                    "group":  "engine-remotion",
+                                    "origin":  "remotion-dev/skills",
+                                    "licence":  "Covered by the repository owner\u0027s Remotion licence",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "remotion-interactivity",
+                                    "group":  "engine-remotion",
+                                    "origin":  "remotion-dev/skills",
+                                    "licence":  "Covered by the repository owner\u0027s Remotion licence",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "remotion-license",
+                                    "group":  "engine-remotion",
+                                    "origin":  "remotion-dev/skills",
+                                    "licence":  "Covered by the repository owner\u0027s Remotion licence",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "remotion-maps",
+                                    "group":  "engine-remotion",
+                                    "origin":  "remotion-dev/skills",
+                                    "licence":  "Covered by the repository owner\u0027s Remotion licence",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "remotion-markup",
+                                    "group":  "engine-remotion",
+                                    "origin":  "remotion-dev/skills",
+                                    "licence":  "Covered by the repository owner\u0027s Remotion licence",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "remotion-motion-graphics",
+                                    "group":  "engine-remotion",
+                                    "origin":  "haidrrrry (MIT, installed once)",
+                                    "licence":  "MIT",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "remotion-multimedia",
+                                    "group":  "engine-remotion",
+                                    "origin":  "remotion-dev/skills",
+                                    "licence":  "Covered by the repository owner\u0027s Remotion licence",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "remotion-render",
+                                    "group":  "engine-remotion",
+                                    "origin":  "remotion-dev/skills",
+                                    "licence":  "Covered by the repository owner\u0027s Remotion licence",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "remotion-saas",
+                                    "group":  "engine-remotion",
+                                    "origin":  "remotion-dev/skills",
+                                    "licence":  "Covered by the repository owner\u0027s Remotion licence",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "remotion-studio",
+                                    "group":  "engine-remotion",
+                                    "origin":  "remotion-dev/skills",
+                                    "licence":  "Covered by the repository owner\u0027s Remotion licence",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "remotion-to-hyperframes",
+                                    "group":  "engine-hyperframes",
+                                    "origin":  "heygen-com/hyperframes (Apache-2.0)",
+                                    "licence":  "Apache-2.0",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "remotion-upgrade",
+                                    "group":  "engine-remotion",
+                                    "origin":  "remotion-dev/skills",
+                                    "licence":  "Covered by the repository owner\u0027s Remotion licence",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "shader-glsl",
+                                    "group":  "craft",
+                                    "origin":  "iart-ai/webgl-animation-skills (MIT)",
+                                    "licence":  "MIT",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "shot-composition",
+                                    "group":  "craft",
+                                    "origin":  "iart-ai/motion-design-skills (MIT)",
+                                    "licence":  "MIT",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "slideshow",
+                                    "group":  "engine-hyperframes",
+                                    "origin":  "heygen-com/hyperframes (Apache-2.0)",
+                                    "licence":  "Apache-2.0",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "stickman-video",
+                                    "group":  "style-pack",
+                                    "origin":  "nispa/stickman-video",
+                                    "licence":  "MIT",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "studio-3d-explainer",
+                                    "group":  "house-style",
+                                    "origin":  "house",
+                                    "licence":  "house",
+                                    "thirdParty":  false,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "system-diagram-animation",
+                                    "group":  "style-pack",
+                                    "origin":  "PHANTOMTONYT/motion-design-skills (MIT)",
+                                    "licence":  "MIT",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "threejs-animation",
+                                    "group":  "threejs",
+                                    "origin":  "CloudAI-X/threejs-skills (MIT, installed once)",
+                                    "licence":  "MIT",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "threejs-asset-pipeline",
+                                    "group":  "threejs",
+                                    "origin":  "CloudAI-X/threejs-skills (MIT, installed once)",
+                                    "licence":  "MIT",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "threejs-fundamentals",
+                                    "group":  "threejs",
+                                    "origin":  "CloudAI-X/threejs-skills (MIT, installed once)",
+                                    "licence":  "MIT",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "threejs-geometry",
+                                    "group":  "threejs",
+                                    "origin":  "CloudAI-X/threejs-skills (MIT, installed once)",
+                                    "licence":  "MIT",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "threejs-interaction",
+                                    "group":  "threejs",
+                                    "origin":  "CloudAI-X/threejs-skills (MIT, installed once)",
+                                    "licence":  "MIT",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "threejs-lighting",
+                                    "group":  "threejs",
+                                    "origin":  "CloudAI-X/threejs-skills (MIT, installed once)",
+                                    "licence":  "MIT",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "threejs-loaders",
+                                    "group":  "threejs",
+                                    "origin":  "CloudAI-X/threejs-skills (MIT, installed once)",
+                                    "licence":  "MIT",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "threejs-materials",
+                                    "group":  "threejs",
+                                    "origin":  "CloudAI-X/threejs-skills (MIT, installed once)",
+                                    "licence":  "MIT",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "threejs-performance",
+                                    "group":  "threejs",
+                                    "origin":  "CloudAI-X/threejs-skills (MIT, installed once)",
+                                    "licence":  "MIT",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "threejs-postprocessing",
+                                    "group":  "threejs",
+                                    "origin":  "CloudAI-X/threejs-skills (MIT, installed once)",
+                                    "licence":  "MIT",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "threejs-react-three-fiber",
+                                    "group":  "threejs",
+                                    "origin":  "CloudAI-X/threejs-skills (MIT, installed once)",
+                                    "licence":  "MIT",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "threejs-shaders",
+                                    "group":  "threejs",
+                                    "origin":  "CloudAI-X/threejs-skills (MIT, installed once)",
+                                    "licence":  "MIT",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "threejs-textures",
+                                    "group":  "threejs",
+                                    "origin":  "CloudAI-X/threejs-skills (MIT, installed once)",
+                                    "licence":  "MIT",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "toon-dialogue",
+                                    "group":  "house-style",
+                                    "origin":  "house",
+                                    "licence":  "house",
+                                    "thirdParty":  false,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "video-launcher",
+                                    "group":  "workflow",
+                                    "origin":  "house",
+                                    "licence":  "house",
+                                    "thirdParty":  false,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "video-reference",
+                                    "group":  "workflow",
+                                    "origin":  "house",
+                                    "licence":  "house",
+                                    "thirdParty":  false,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "video-shotcraft",
+                                    "group":  "style-pack",
+                                    "origin":  "Vincentwei1021/video-shotcraft (Apache-2.0)",
+                                    "licence":  "Apache-2.0",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "video-thumbnail",
+                                    "group":  "workflow",
+                                    "origin":  "house",
+                                    "licence":  "house",
+                                    "thirdParty":  false,
+                                    "needsReview":  false
+                                },
+                                {
+                                    "name":  "vox-explainer",
+                                    "group":  "style-pack",
+                                    "origin":  "heygen-com/hyperframes-community-skills (Apache-2.0)",
+                                    "licence":  "Apache-2.0",
+                                    "thirdParty":  true,
+                                    "needsReview":  false
+                                }
+                            ]
+               }
+}

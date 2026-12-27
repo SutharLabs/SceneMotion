@@ -1,0 +1,18 @@
+{
+  "$comment": "Shared defaults for optional render nodes. Your own nodes, SSH user and remote root go in remote.local.json (git-ignored; template remote.local.example.json), merged over this file. No local file = everything renders locally. Env: MOTION_REMOTE=off forces local, MOTION_REMOTE_NODE=<name|host> pins a node, MOTION_REMOTE_CONFIG=<file> uses another local file. egress: direct = node has its own internet; relay:<node> = borrow that node's internet through an SSH tunnel; env = the node's own proxy settings. tts: audio/tts.py settings per node (voxcpmDtype checkpoint = bf16, only fast on CPUs with avx512_bf16). blender: version installed on the nodes by setup (keep it equal to the local one) and the engine used when a render does not pass --engine=. Docs: SKILL.md.",
+  "enabled": true,
+  "port": 22,
+  "connectTimeoutSec": 5,
+  "reconnectMinutes": 10,
+  "nice": 10,
+  "nodeVersion": "24",
+  "ffmpegUrl": "https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz",
+  "relayPort": 3128,
+  "hyperframes": { "version": "0.9.39" },
+  "blender": { "version": "5.3.0", "engine": "CYCLES" },
+  "exclude": [
+    "node_modules", ".git", ".github", ".agents", ".vscode", "__pycache__", ".venv", ".cache", ".hyperframes", ".remotion",
+    "renders", "out", "work", "review", "snapshots", "archive", "backups", "build-*",
+    "thumbnail/out", ".remote-job.json", ".remote-render.lock", ".render-collection-*", "*.tmp"
+  ]
+}

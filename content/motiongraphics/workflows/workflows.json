@@ -1,0 +1,184 @@
+{
+  "$schema": "./workflows.schema.json",
+  "schemaVersion": 1,
+  "steps": {
+    "brief": "Fill docs/brief.md from the channel profile (channels/<id>/channel.json) and the request; user choices override profile defaults.",
+    "research": "Research the topic; map every factual claim to a source in the brief or evidence notes.",
+    "script": "Write the narration in line-tagged beats (story formula of the chosen style); plan the visual for every beat in docs/shotlist.md.",
+    "humanize": "Run the humanizer skill on the narration with the channel's voiceSample (video-launcher/references/script-humanize.md).",
+    "fact-check": "Re-check every claim against the final wording; record it in docs/script-review.md.",
+    "approve-script": "Gate: the user approves script + shotlist (+ representative frames) before voicing or scene code.",
+    "voice": "Generate the local voice (audio/tts.py --words) with the channel voice; the user reviews the actual audio.",
+    "build": "Build scenes timed to the recorded words with the style's kit; deterministic motion only.",
+    "review": "Native stills, phone proof for 9:16, moving bounds, typography in the export, listening pass.",
+    "render": "Final render (scripts\\remote.ps1 render <project>, local fallback).",
+    "thumbnail": "Long form: dedicated thumbnail still (video-thumbnail). Shorts: frame 0 is the cover.",
+    "upload-pack": "docs/upload.md (title from the channel's upload pattern, description, sources, credits, hashtags). Where the channel has a verified packaging step, run the verified out/ packaging step in the channel publishing guide.",
+    "assembly-plan": "Plan the hook, first contact, first readable change, progress states, payoff and loop. Set the intended runtime and identify what causes each audible effect, including any contact-led pitch. Record source and asset rights and any illustrative motion or readout.",
+    "assembly-approval": "Use the launcher approval gate on the visual shotlist and displayed copy. Include the script when narration is part of the selected brief.",
+    "assembly-cues": "Use one cue sheet for arrivals, actual contact, first readable change, count, pulse trace, payoff and recovery. Measure the actual strike gaps and rate milestones at the selected frame rate and audio sample clock, or time to approved narration when requested.",
+    "assembly-build": "Use Three.js and Remotion for a new assembly or continue in the approved renderer. Check an early low-resolution sound and cadence proof with the shared contact clock, equal playback volume and phone-size readout before completing the build.",
+    "assembly-review": "Review the complete low-res picture and mix at delivery cadence. Check the runtime, visible changes and audible strikes, the working interface and clearance at payoff, and the loop at phone size. Apply existing channel approval gates before native rendering.",
+    "assembly-render": "Render native 2160 × 3840 at the approved cadence, using 30 fps by default. Compare cadence samples when motion warrants 60 fps. Use the approved revision and its release record where supported, match the drawing buffer to the export, and verify managed collection on Windows.",
+    "assembly-package": "Package the verified 4K cut, approved portrait cover and YouTube guide with the agreed format. Check any timed captions against that release. Where supported, use the render's release record to select and verify the delivery assets. Use the assembly ZIP packager for ZIP delivery, then clean verified temporary renders.",
+    "reference-scan": "Use video-reference to extract or reuse the private reference study, including metadata, corrected transcript, timed beats, keyframes and contact sheets.",
+    "reference-plan": "Follow `.github/skills/video-launcher/references/reference-remake.md`. Map source to original shots by action, record the intended match and differences, and carry forward any supplied adaptation script. Where the channel requires independent motion review, fill the shotlist's expected action, proof frame range and pass criteria for each mechanical beat.",
+    "reference-look-proof": "Compare the opening, hardest shot and ending with the corresponding reference beats. Check reusable assets, framing, lighting and type, and use the evidence to select the style and engine. Include the look proof at the existing script and shotlist gate.",
+    "reference-voice-review": "For narrated recreations, generate the local voice with word timings, check the joined track at sentence and clip boundaries, and use the joined track for the existing audio review. Time highlights and visual cues from the reviewed track.",
+    "reference-motion-review": "Before the native render, check representative native stills and the continuous draft with its intended audio at viewing size. Check applicable motion, mechanical continuity, caption/callout collisions and fidelity to the agreed reference traits, including the phone layout for Shorts. Where the channel requires independent motion review, assign a separate review agent to verify motion and clearance against the shotlist.",
+    "reference-export-review": "Collect the matching render, package any reviewed narration, verify the full encode and review the assembled film. Where the channel requires independent motion review, have the separate review agent inspect both sides of every render join in the final encode and record the results. Report the exact output and distinguish technical verification from visual acceptance.",
+    "footage-scan": "footage-editor scan: word-level transcript, pauses, fillers, retakes.",
+    "footage-edit": "footage-editor tighten/idle and edit-list review (plain-JSON EDL).",
+    "footage-render": "footage-editor render to the channel format, two-pass loudness, contact sheet.",
+    "asset-search": "asset-sourcing search/fetch: public domain, CC0 and CC BY only.",
+    "asset-credits": "Write manifest, inventory, contact sheet and the CREDITS.md block; flag third-party credits.",
+    "game-capture": "Record the build ID, engine and source files used. Collect clean gameplay captures, owned loading art, vehicles and landmarks; identify in-engine views and separate model renders in the shot log.",
+    "game-title-copy": "Plan the timeline and verify each short on-screen claim against the captured development build. Use location and vehicle names accurately. Mark development footage and record asset provenance in CREDITS.md.",
+    "game-sound-bed": "Build a timed bed from owned ambience and sound effects using the shared audio pipeline. Keep the soundtrack free of speech. Use prominent sound events as edit cues and verify the final mix.",
+    "game-long-edit": "Build a deterministic 16:9 edit around a strong first shot, a clear game introduction, distinct proof beats and a brief branded ending. Time motion and cuts to the sound events.",
+    "game-short-edit": "Recompose selected shots in 9:16 for the Shorts safe-area guide. Start on a clear hero, keep the copy short, and end on the payoff in motion so the return to frame zero feels natural.",
+    "game-export-review": "Verify the local Windows MP4 with ffprobe and a full decode. Review cuts, in-frame text, sound timing and source labels at delivery size. For Shorts, also check at phone width and across the last-to-first cut."
+  },
+  "workflows": {
+    "explainer-short": {
+      "title": "Explainer Short",
+      "summary": "A 40-60 s narrated vertical explainer: the answer's image on frame 0, one question, three beats, a twist and a payoff that loops to the hook.",
+      "formats": ["9:16"],
+      "defaultStyle": "documentary-story",
+      "styles": ["documentary-story", "tile-explainer", "kinetic-typography", "body-xray-flat", "3d-cartoon-whatif", "papercut-explainer", "studio-3d-explainer"],
+      "skills": ["video-launcher", "humanizer"],
+      "steps": ["brief", "research", "script", "humanize", "fact-check", "approve-script", "voice", "build", "review", "render", "upload-pack"]
+    },
+    "story-documentary": {
+      "title": "Story documentary",
+      "summary": "An 8-11 minute narrated documentary told as a story: a rule broken in the cold open, a planted mystery paid off later, question-led chapters, real evidence at the proof moments, a reversal and a callback ending.",
+      "formats": ["16:9", "9:16"],
+      "defaultStyle": "documentary-story",
+      "styles": ["documentary-story", "earth-3d-explainer", "data-viz-maps"],
+      "skills": ["video-launcher", "humanizer", "asset-sourcing", "video-thumbnail"],
+      "steps": ["brief", "research", "script", "humanize", "fact-check", "approve-script", "asset-search", "asset-credits", "voice", "build", "review", "render", "thumbnail", "upload-pack"]
+    },
+    "mechanism-3d": {
+      "title": "3D mechanism explainer",
+      "summary": "How an everyday object or process works, shown with one researched 3D model cut open: input, hidden change, output.",
+      "formats": ["16:9", "9:16"],
+      "defaultStyle": "studio-3d-explainer",
+      "styles": ["studio-3d-explainer", "3d-realistic-explainer", "cinematic-3d"],
+      "skills": ["video-launcher", "humanizer", "3d-asset-production", "video-thumbnail"],
+      "steps": ["brief", "research", "script", "humanize", "fact-check", "approve-script", "voice", "build", "review", "render", "thumbnail", "upload-pack"]
+    },
+    "cinematic-assembly-short": {
+      "title": "Cinematic assembly Short",
+      "summary": "A portrait Three.js studio build with staged parts, frame-synced Foley, a clear visual payoff and a verified 4K upload ZIP.",
+      "formats": ["9:16"],
+      "defaultStyle": "cinematic-assembly",
+      "preferDefaultStyle": true,
+      "delivery": { "export": [2160, 3840], "voiceover": "none" },
+      "styles": ["cinematic-assembly"],
+      "skills": ["video-launcher", "cinematic-assembly-short", "3d-asset-production", "remote-render", "video-thumbnail", "production-handoff"],
+      "steps": ["brief", "research", "assembly-plan", "assembly-approval", "assembly-cues", "assembly-build", "assembly-review", "assembly-render", "reference-export-review", "thumbnail", "assembly-package"]
+    },
+    "data-documentary": {
+      "title": "Data documentary",
+      "summary": "A what-if or trend documentary carried by data: globe, maps and charts that animate the numbers, each number given a comparison.",
+      "formats": ["16:9", "9:16"],
+      "defaultStyle": "earth-3d-explainer",
+      "styles": ["earth-3d-explainer", "data-viz-maps", "documentary-story"],
+      "skills": ["video-launcher", "humanizer", "data-story-charts", "asset-sourcing", "video-thumbnail"],
+      "steps": ["brief", "research", "script", "humanize", "fact-check", "approve-script", "asset-search", "asset-credits", "voice", "build", "review", "render", "thumbnail", "upload-pack"]
+    },
+    "talking-comedy": {
+      "title": "Talking-character comedy",
+      "summary": "Organs, foods or objects talk: a multi-voice cast acts out a fact, its caveats and a joke.",
+      "formats": ["16:9", "9:16"],
+      "defaultStyle": "toon-dialogue",
+      "styles": ["toon-dialogue", "funny-story-3d", "3d-toy"],
+      "skills": ["video-launcher", "humanizer", "video-thumbnail"],
+      "steps": ["brief", "research", "script", "humanize", "fact-check", "approve-script", "voice", "build", "review", "render", "thumbnail", "upload-pack"]
+    },
+    "reference-remake": {
+      "title": "Remake from a reference video",
+      "summary": "Adapt a reference into an original film. Prove representative shots, joined narration and continuous motion before committing to the full render.",
+      "formats": ["16:9", "9:16"],
+      "defaultStyle": null,
+      "styles": [],
+      "skills": ["video-reference", "video-launcher", "humanizer"],
+      "steps": ["reference-scan", "reference-plan", "brief", "research", "script", "humanize", "fact-check", "reference-look-proof", "approve-script", "reference-voice-review", "build", "reference-motion-review", "render", "reference-export-review", "upload-pack"]
+    },
+    "edit-my-footage": {
+      "scaffold": "folder",
+      "title": "Edit my footage",
+      "summary": "Tighten your own talking-head, voice or screen recordings: cut pauses, fillers and retakes, speed up idle stretches, reframe, level to -14 LUFS.",
+      "formats": ["16:9", "9:16", "1:1"],
+      "defaultStyle": null,
+      "styles": [],
+      "skills": ["footage-editor"],
+      "steps": ["footage-scan", "footage-edit", "footage-render", "review"]
+    },
+    "source-assets": {
+      "scaffold": "folder",
+      "title": "Source real photos and footage",
+      "summary": "Find, download and credit freely licensed stills and footage (Wikimedia Commons, NASA, Internet Archive) for a project.",
+      "formats": ["16:9", "9:16", "1:1"],
+      "defaultStyle": null,
+      "styles": [],
+      "skills": ["asset-sourcing"],
+      "steps": ["asset-search", "asset-credits"]
+    },
+    "game-introduction-trailer": {
+      "title": "Game introduction trailer",
+      "summary": "A widescreen preview of a game in development, built from gameplay, original game art, and timed ambience and sound effects.",
+      "formats": [
+        "16:9"
+      ],
+      "defaultStyle": "beat-synced-reel",
+      "styles": [
+        "beat-synced-reel"
+      ],
+      "skills": [
+        "video-launcher",
+        "media-use",
+        "video-thumbnail"
+      ],
+      "steps": [
+        "brief",
+        "game-capture",
+        "game-title-copy",
+        "game-sound-bed",
+        "game-long-edit",
+        "review",
+        "render",
+        "game-export-review",
+        "thumbnail",
+        "upload-pack"
+      ]
+    },
+    "game-introduction-short": {
+      "title": "Game introduction Short",
+      "summary": "A portrait preview built around one playable feature or location, with reframed game footage, concise copy, and ambient sound and effects.",
+      "formats": [
+        "9:16"
+      ],
+      "defaultStyle": "beat-synced-reel",
+      "styles": [
+        "beat-synced-reel"
+      ],
+      "skills": [
+        "video-launcher",
+        "media-use"
+      ],
+      "steps": [
+        "brief",
+        "game-capture",
+        "game-title-copy",
+        "game-sound-bed",
+        "game-short-edit",
+        "review",
+        "render",
+        "game-export-review",
+        "thumbnail",
+        "upload-pack"
+      ]
+    }
+  }
+}
