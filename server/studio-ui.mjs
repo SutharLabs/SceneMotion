@@ -35,6 +35,7 @@ const HOUSE_STYLES = new Map([
   ["toon-dialogue", { skill: "toon-dialogue", engine: "remotion", formats: ["16:9", "9:16"], reference: "projects/sugar-organs" }],
   ["studio-3d-explainer", { skill: "studio-3d-explainer", engine: "hyperframes", formats: ["16:9", "9:16"], reference: "projects/root-canal-explainer" }],
   ["earth-3d-explainer", { skill: "earth-3d-explainer", engine: "remotion", formats: ["16:9"], reference: "projects/glacier-melt" }],
+  ["cinematic-assembly", { skill: "cinematic-assembly-short", engine: "remotion", formats: ["9:16"], reference: "cinematic-assembly-short" }],
 ]);
 
 const KOKORO_VOICES = [

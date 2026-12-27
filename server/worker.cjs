@@ -850,10 +850,10 @@ function mergeDefs(...defs) {
 function cloneDef(schema) {
   return mergeDefs(schema._zod.def);
 }
-function getElementAtPath(obj, path6) {
-  if (!path6)
+function getElementAtPath(obj, path7) {
+  if (!path7)
     return obj;
-  return path6.reduce((acc, key) => acc?.[key], obj);
+  return path7.reduce((acc, key) => acc?.[key], obj);
 }
 function promiseAllObject(promisesObj) {
   const keys = Object.keys(promisesObj);
@@ -1193,11 +1193,11 @@ function explicitlyAborted(x, startIndex = 0) {
   }
   return false;
 }
-function prefixIssues(path6, issues) {
+function prefixIssues(path7, issues) {
   return issues.map((iss) => {
     var _a3;
     (_a3 = iss).path ?? (_a3.path = []);
-    iss.path.unshift(path6);
+    iss.path.unshift(path7);
     return iss;
   });
 }
@@ -1659,16 +1659,16 @@ function flattenError(error62, mapper = (issue2) => issue2.message) {
 }
 function formatError(error62, mapper = (issue2) => issue2.message) {
   const fieldErrors = { _errors: [] };
-  const processError = (error63, path6 = []) => {
+  const processError = (error63, path7 = []) => {
     for (const issue2 of error63.issues) {
       if (issue2.code === "invalid_union" && issue2.errors.length) {
-        issue2.errors.map((issues) => processError({ issues }, [...path6, ...issue2.path]));
+        issue2.errors.map((issues) => processError({ issues }, [...path7, ...issue2.path]));
       } else if (issue2.code === "invalid_key") {
-        processError({ issues: issue2.issues }, [...path6, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path7, ...issue2.path]);
       } else if (issue2.code === "invalid_element") {
-        processError({ issues: issue2.issues }, [...path6, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path7, ...issue2.path]);
       } else {
-        const fullpath = [...path6, ...issue2.path];
+        const fullpath = [...path7, ...issue2.path];
         if (fullpath.length === 0) {
           fieldErrors._errors.push(mapper(issue2));
         } else {
@@ -1707,17 +1707,17 @@ function formatError(error62, mapper = (issue2) => issue2.message) {
 }
 function treeifyError(error62, mapper = (issue2) => issue2.message) {
   const result = { errors: [] };
-  const processError = (error63, path6 = []) => {
+  const processError = (error63, path7 = []) => {
     var _a3;
     for (const issue2 of error63.issues) {
       if (issue2.code === "invalid_union" && issue2.errors.length) {
-        issue2.errors.map((issues) => processError({ issues }, [...path6, ...issue2.path]));
+        issue2.errors.map((issues) => processError({ issues }, [...path7, ...issue2.path]));
       } else if (issue2.code === "invalid_key") {
-        processError({ issues: issue2.issues }, [...path6, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path7, ...issue2.path]);
       } else if (issue2.code === "invalid_element") {
-        processError({ issues: issue2.issues }, [...path6, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path7, ...issue2.path]);
       } else {
-        const fullpath = [...path6, ...issue2.path];
+        const fullpath = [...path7, ...issue2.path];
         if (fullpath.length === 0) {
           result.errors.push(mapper(issue2));
           continue;
@@ -1756,8 +1756,8 @@ function treeifyError(error62, mapper = (issue2) => issue2.message) {
 }
 function toDotPath(_path) {
   const segs = [];
-  const path6 = _path.map((seg) => typeof seg === "object" ? seg.key : seg);
-  for (const seg of path6) {
+  const path7 = _path.map((seg) => typeof seg === "object" ? seg.key : seg);
+  for (const seg of path7) {
     if (typeof seg === "number")
       segs.push(`[${seg}]`);
     else if (typeof seg === "symbol")
@@ -18895,13 +18895,13 @@ function resolveRef(ref, ctx) {
   if (!ref.startsWith("#")) {
     throw new Error("External $ref is not supported, only local refs (#/...) are allowed");
   }
-  const path6 = ref.slice(1).split("/").filter(Boolean);
-  if (path6.length === 0) {
+  const path7 = ref.slice(1).split("/").filter(Boolean);
+  if (path7.length === 0) {
     return ctx.rootSchema;
   }
   const defsKey = ctx.version === "draft-2020-12" ? "$defs" : "definitions";
-  if (path6[0] === defsKey) {
-    const key = path6[1] === void 0 ? void 0 : decodeJSONPointerSegment(path6[1]);
+  if (path7[0] === defsKey) {
+    const key = path7[1] === void 0 ? void 0 : decodeJSONPointerSegment(path7[1]);
     if (!key || !ctx.defs[key]) {
       throw new Error(`Reference not found: ${ref}`);
     }
@@ -19753,7 +19753,7 @@ function date4(params) {
 // packages/core/src/jobs.ts
 var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 var ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-var steps = ["voiceover", "build", "check", "snapshot", "render", "verify"];
+var steps = ["voiceover", "build", "check", "snapshot", "render", "verify", "package"];
 var states = ["queued", "running", "succeeded", "failed", "cancelled", "interrupted"];
 var terminal = /* @__PURE__ */ new Set(["succeeded", "failed", "cancelled", "interrupted"]);
 var MAX_JSON = 512 * 1024;
@@ -19762,7 +19762,7 @@ var MAX_LOG = 1024 * 1024;
 var MAX_LOG_LINES = 5e3;
 var TAIL_BYTES = 16 * 1024;
 var STALE_MS = 3e4;
-var heavySteps = /* @__PURE__ */ new Set(["voiceover", "check", "snapshot", "render"]);
+var heavySteps = /* @__PURE__ */ new Set(["voiceover", "check", "snapshot", "render", "verify", "package"]);
 var noFollow = import_node_fs.constants.O_NOFOLLOW ?? 0;
 var absolutePath = external_exports.string().min(1).max(4096).refine((value) => import_node_path.default.isAbsolute(value) && !/[\u0000-\u001f]/.test(value), "Expected an absolute path without control characters.");
 var JobRequestSchema = external_exports.object({
@@ -19911,6 +19911,41 @@ async function validateRuntimePaths(request) {
   if (inside(sourceWorkspace, projectsRoot) || inside(projectsRoot, sourceWorkspace)) fail("UNSAFE_JOB_PATH", "Content and project roots must be separate, non-overlapping directories.");
   await safeDirectory(import_node_path.default.join(projectsRoot, request.project));
   return { ...request, sourceWorkspace, projectsRoot };
+}
+function workerEnvironment(source = process.env) {
+  const allowed = /* @__PURE__ */ new Set([
+    "systemroot",
+    "windir",
+    "path",
+    "pathext",
+    "comspec",
+    "userprofile",
+    "home",
+    "homedrive",
+    "homepath",
+    "temp",
+    "tmp",
+    "tmpdir",
+    "localappdata",
+    "appdata",
+    "programfiles",
+    "programfiles(x86)",
+    "programdata",
+    "number_of_processors",
+    "processor_architecture",
+    "lang",
+    "lc_all",
+    "lc_ctype",
+    "tz",
+    "uv_cache_dir",
+    "uv_python_install_dir",
+    "uv_tool_dir"
+  ]);
+  const result = {};
+  for (const [key, value] of Object.entries(source)) if (allowed.has(key.toLowerCase()) && typeof value === "string") result[key] = value;
+  result.DO_NOT_TRACK = "1";
+  result.HF_HUB_DISABLE_TELEMETRY = "1";
+  return result;
 }
 async function logTail(file2) {
   try {
@@ -20080,15 +20115,15 @@ async function runStoredJob(requestPath2, execute) {
 
 // packages/core/src/runtime.ts
 var import_node_child_process = require("node:child_process");
-var import_promises6 = require("node:fs/promises");
+var import_promises7 = require("node:fs/promises");
 var import_node_os2 = require("node:os");
-var import_node_path5 = __toESM(require("node:path"), 1);
+var import_node_path6 = __toESM(require("node:path"), 1);
 
 // packages/core/src/index.ts
-var import_node_crypto4 = require("node:crypto");
-var import_promises5 = require("node:fs/promises");
+var import_node_crypto5 = require("node:crypto");
+var import_promises6 = require("node:fs/promises");
 var import_node_os = require("node:os");
-var import_node_path4 = __toESM(require("node:path"), 1);
+var import_node_path5 = __toESM(require("node:path"), 1);
 
 // packages/core/src/runtime-fs.ts
 var import_node_crypto2 = require("node:crypto");
@@ -20247,9 +20282,8 @@ var WORKFLOW_PATHS = {
   productionQuality: ".github/skills/video-launcher/references/production-quality.md",
   renderQuality: ".github/skills/video-launcher/references/render-quality.md"
 };
-var voiceSampleStyles = /* @__PURE__ */ new Set(["byte-framed", "wise-lifestyle", "everyday-mechanics-lab"]);
 var voiceSampleCandidates = (styleId) => [`channels/${styleId}/voice-sample.md`, `.github/skills/${styleId}/assets/voice-sample.md`];
-async function scriptWorkflow(styleId, exists, channelVoiceSample) {
+async function scriptWorkflow(styleId, exists, channelVoiceSample, channelStyles = /* @__PURE__ */ new Set()) {
   const resource = async (relative) => ({ path: relative, exists: await exists(relative) });
   const resources = {
     launcher: await resource(WORKFLOW_PATHS.launcher),
@@ -20262,7 +20296,7 @@ async function scriptWorkflow(styleId, exists, channelVoiceSample) {
     if (guide.exists) resources[key] = guide;
   }
   if (channelVoiceSample) resources.voiceSample = await resource(channelVoiceSample);
-  else if (voiceSampleStyles.has(styleId)) {
+  else if (channelStyles.has(styleId)) {
     const candidates = voiceSampleCandidates(styleId);
     let selected = candidates[0];
     for (const candidate of candidates) if (await exists(candidate)) {
@@ -20430,6 +20464,12 @@ var ChannelProfileSchema = external_exports.object({
   rules: id.nullable().optional(),
   scaffold: external_exports.string().regex(/^scripts\/[A-Za-z0-9._-]+\.ps1$/).nullable().optional(),
   voiceSample: text2(400).optional(),
+  guidance: text2(400).optional(),
+  references: external_exports.array(external_exports.object({
+    path: text2(400).refine((value) => value.trim().length > 0, "Reference path is required."),
+    style: id.optional(),
+    note: text2(1e3).optional()
+  }).passthrough()).max(32).optional(),
   identity: external_exports.object({
     name: text2(80).optional(),
     logo: text2(400).optional(),
@@ -20476,11 +20516,18 @@ var WORKFLOWS_PATH = "workflows/workflows.json";
 var ID4 = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 var id2 = external_exports.string().max(64).regex(ID4);
 var unique2 = (values) => new Set(values).size === values.length;
+var exportDimension = external_exports.number().int().min(64).max(16384);
+var WorkflowDeliverySchema = external_exports.object({
+  export: external_exports.tuple([exportDimension, exportDimension]).optional(),
+  voiceover: external_exports.literal("none").optional()
+}).strict();
 var WorkflowEntrySchema = external_exports.object({
   title: external_exports.string().min(1).max(80),
   summary: external_exports.string().min(1).max(400),
   formats: external_exports.array(external_exports.enum(["16:9", "9:16", "1:1", "4:5"])).min(1),
   defaultStyle: id2.nullable(),
+  preferDefaultStyle: external_exports.boolean().optional(),
+  delivery: WorkflowDeliverySchema.optional(),
   styles: external_exports.array(id2).refine(unique2, "Workflow styles must be unique."),
   skills: external_exports.array(id2).refine(unique2, "Workflow skills must be unique."),
   steps: external_exports.array(id2).min(1),
@@ -20496,8 +20543,15 @@ var WorkflowsFileSchema = external_exports.object({
   for (const [workflow, entry] of Object.entries(file2.workflows)) {
     for (const step of entry.steps) if (!Object.hasOwn(file2.steps, step)) context.addIssue({ code: "custom", path: ["workflows", workflow, "steps"], message: `Unknown step '${step}'.` });
     if (entry.defaultStyle && entry.styles.length && !entry.styles.includes(entry.defaultStyle)) context.addIssue({ code: "custom", path: ["workflows", workflow, "defaultStyle"], message: "The default style must be one of the listed styles." });
+    if (entry.preferDefaultStyle && !entry.defaultStyle) context.addIssue({ code: "custom", path: ["workflows", workflow, "preferDefaultStyle"], message: "preferDefaultStyle needs a defaultStyle." });
   }
 });
+
+// packages/core/src/assembly.ts
+var import_node_crypto4 = require("node:crypto");
+var import_node_fs2 = require("node:fs");
+var import_promises5 = require("node:fs/promises");
+var import_node_path4 = __toESM(require("node:path"), 1);
 
 // packages/core/src/reviews.ts
 var import_node_crypto3 = require("node:crypto");
@@ -20701,8 +20755,291 @@ async function getReviewState(projectRoot2, review) {
   return stateFor(fresh, await readStore(await storeDirectory(root, false)));
 }
 
+// packages/core/src/assembly.ts
+var ASSEMBLY_ADAPTER = "cinematic-assembly-remotion";
+var WORKFLOW = "cinematic-assembly-short";
+var SKILL = `.github/skills/${WORKFLOW}`;
+var RELEASE = "assembly.release.json";
+var CUES = "assembly.cues.json";
+var PLAN = "scene-motion.plan.json";
+var PACKAGER = `${SKILL}/scripts/package_upload.py`;
+var sourceFiles = ["workflows/workflows.json", "styles/cinematic-assembly.md", `${SKILL}/SKILL.md`, `${SKILL}/references/release-record.md`, PACKAGER];
+var HEX = /^[a-f0-9]{64}$/;
+var revision = external_exports.string().min(1).max(64).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+var mediaRef = external_exports.object({ path: external_exports.string().max(240), sha256: external_exports.string().regex(HEX) }).strict();
+var releaseSchema = external_exports.object({
+  schemaVersion: external_exports.literal(1),
+  revision,
+  approvedPreview: mediaRef,
+  timing: mediaRef,
+  native: external_exports.object({ width: external_exports.literal(2160), height: external_exports.literal(3840), video: external_exports.string().max(240), verification: external_exports.string().max(240), verificationSha256: external_exports.string().regex(HEX).optional() }).strict(),
+  upload: external_exports.object({ thumbnail: mediaRef.extend({ frame: external_exports.number().int().nonnegative() }), guide: mediaRef, extras: external_exports.array(mediaRef).max(16).optional() }).strict().optional()
+}).strict();
+var clockSchema = external_exports.object({ frames: external_exports.number().int().min(1).max(10800), frameRate: external_exports.union([external_exports.literal(30), external_exports.literal(60)]), sampleRate: external_exports.literal(48e3) }).passthrough();
+var cuesSchema = clockSchema.extend({
+  schemaVersion: external_exports.literal(1),
+  events: external_exports.array(external_exports.object({ id: revision, frame: external_exports.number().int().nonnegative(), sample: external_exports.number().int().nonnegative().optional() }).passthrough()).min(1).max(2e3)
+}).superRefine((cues, context) => {
+  const samplesPerFrame = cues.sampleRate / cues.frameRate;
+  const ids = /* @__PURE__ */ new Set();
+  for (const [index, event] of cues.events.entries()) {
+    const start = event.frame * samplesPerFrame;
+    if (ids.has(event.id) || event.frame >= cues.frames || event.sample !== void 0 && (event.sample < start || event.sample >= start + samplesPerFrame)) {
+      context.addIssue({ code: "custom", path: ["events", index], message: "Use a unique cue ID and an in-cut frame with its matching sample position." });
+    }
+    ids.add(event.id);
+  }
+});
+var pinSchema = external_exports.object({ path: external_exports.string(), sha256: external_exports.string().regex(HEX), source: external_exports.string().optional() });
+var assemblyManifestSchema = external_exports.object({
+  schemaVersion: external_exports.literal(1),
+  adapter: external_exports.literal(ASSEMBLY_ADAPTER),
+  adapterVersion: external_exports.literal(1),
+  project: revision,
+  sourceWorkspace: external_exports.string(),
+  planFingerprint: external_exports.string(),
+  planSha256: external_exports.string().regex(HEX),
+  audioMode: external_exports.literal("foley"),
+  materialized: external_exports.array(pinSchema),
+  sourcePins: external_exports.array(pinSchema),
+  createdAt: external_exports.iso.datetime()
+}).strict();
+var assemblySteps = [
+  { id: "check", requiredGates: ["script-shotlist"] },
+  { id: "verify", requiredGates: ["script-shotlist", "audio"] },
+  { id: "package", requiredGates: ["script-shotlist", "audio", "visual-delivery"] }
+];
+async function media(root, relative) {
+  const file2 = await confined(root, relative);
+  const before = await (0, import_promises5.lstat)(file2);
+  const limit = 2 * 1024 ** 3;
+  if (!before.isFile() || before.nlink !== 1 || !before.size || before.size > limit) throw new Error(`Expected a single regular media file up to 2 GiB: ${relative}`);
+  const handle = await (0, import_promises5.open)(file2, import_node_fs2.constants.O_RDONLY | (import_node_fs2.constants.O_NOFOLLOW ?? 0));
+  try {
+    const digest = (0, import_node_crypto4.createHash)("sha256");
+    let length = 0;
+    for await (const chunk of handle.createReadStream({ autoClose: false })) {
+      length += chunk.length;
+      if (length > limit) throw new Error("Media grew beyond the assembly file limit.");
+      digest.update(chunk);
+    }
+    const after = await handle.stat();
+    const named = await (0, import_promises5.lstat)(await confined(root, relative));
+    if (length !== before.size || after.size !== before.size || after.mtimeMs !== before.mtimeMs || after.ctimeMs !== before.ctimeMs || after.nlink !== 1 || named.ino !== after.ino || named.dev !== after.dev || before.ino !== after.ino || before.dev !== after.dev) throw new Error(`Media changed during verification: ${relative}`);
+    return { file: file2, sha256: digest.digest("hex") };
+  } finally {
+    await handle.close();
+  }
+}
+async function checkedMedia(root, entry) {
+  const value = await media(root, entry.path);
+  if (value.sha256 !== entry.sha256) throw new Error(`Release fingerprint mismatch: ${entry.path}`);
+  return value;
+}
+async function readRelease(root) {
+  const bytes = await readBounded(await confined(root, RELEASE));
+  const release = releaseSchema.parse(JSON.parse(bytes.toString("utf8").replace(/^\uFEFF/, "")));
+  const verification = relativeFile(release.native.verification);
+  if (!/^out\/[^/]+\.mp4$/i.test(relativeFile(release.native.video)) || !/\.mp4$/i.test(relativeFile(release.approvedPreview.path)) || !/\.json$/i.test(relativeFile(release.timing.path)) || !/\.json$/i.test(verification) || verification.toLowerCase().startsWith(".scene-motion/")) throw new Error("Use a project-relative preview MP4, clock and verification JSON, and direct native MP4 in out/.");
+  if (release.native.verificationSha256 === void 0 && [PLAN, RELEASE, CUES, relativeFile(release.timing.path)].some((file2) => samePath(file2, verification))) throw new Error("Select a dedicated native verification receipt path.");
+  const clockPath = await confined(root, release.timing.path);
+  const clockBytes = await readBounded(clockPath);
+  if (sha256(clockBytes) !== release.timing.sha256) throw new Error("The assembly clock changed. Update the release fingerprint and review the cut again.");
+  const clock = clockSchema.parse(JSON.parse(clockBytes.toString("utf8").replace(/^\uFEFF/, "")));
+  if (clock.frames > clock.frameRate * 180) throw new Error("The assembly clock exceeds three minutes.");
+  const preview = await checkedMedia(root, release.approvedPreview);
+  if (samePath(import_node_path4.default.join(root, release.native.video), preview.file)) throw new Error("Preview and native master must be separate files.");
+  return { release, clock, preview: preview.file, digest: sha256(bytes) };
+}
+function samePath(a, b) {
+  return import_node_path4.default.relative(import_node_path4.default.resolve(a), import_node_path4.default.resolve(b)) === "";
+}
+async function validatedUpload(root, release, frames) {
+  const upload = release.upload;
+  if (!upload || !/\.jpe?g$/i.test(relativeFile(upload.thumbnail.path)) || import_node_path4.default.posix.basename(relativeFile(upload.guide.path)) !== "YOUTUBE-UPLOAD.md" || upload.thumbnail.frame >= frames) throw new Error("Set the checked JPEG, cover frame and YOUTUBE-UPLOAD.md fingerprints in the release record.");
+  if (upload.extras?.length) throw new Error("This three-file assembly ZIP accepts the master, cover and upload copy. Use the channel release packager for fingerprinted extras.");
+  const cover = await checkedMedia(root, upload.thumbnail);
+  const guide = await checkedMedia(root, upload.guide);
+  const copy = (await readBounded(guide.file, 512 * 1024)).toString("utf8");
+  if (!copy.trim()) throw new Error("Add copy-ready publishing text to YOUTUBE-UPLOAD.md.");
+  return { cover, guide, upload };
+}
+async function assemblyReview(root, manifest, gate) {
+  const files = [PLAN, "docs/brief.md", "docs/shotlist.md", CUES];
+  const cues = cuesSchema.parse(await jsonFile(await confined(root, CUES)));
+  if (cues.frames > cues.frameRate * 180) throw new Error("Set the complete assembly shotlist and clock before approval.");
+  const script = await fingerprintReview(root, "script-shotlist", files, { adapter: ASSEMBLY_ADAPTER, pins: manifest.sourcePins });
+  if (gate === "script-shotlist") return getReviewState(root, script);
+  const { release, clock } = await readRelease(root);
+  if (clock.frames !== cues.frames || clock.frameRate !== cues.frameRate || clock.sampleRate !== cues.sampleRate) throw new Error("The release clock does not match the approved assembly cue sheet.");
+  const audio = await fingerprintReview(root, "audio", [.../* @__PURE__ */ new Set([...files, release.timing.path])], { previous: script.digest, preview: release.approvedPreview, timing: release.timing, revision: release.revision });
+  if (gate === "audio") return { ...await getReviewState(root, audio), required: true };
+  const proof = await verifiedMaster(root, release, clock);
+  const { upload } = await validatedUpload(root, release, clock.frames);
+  return getReviewState(root, await fingerprintReview(root, "visual-delivery", [RELEASE, release.native.verification, upload.guide.path], { previous: audio.digest, master: proof.sha256, cover: upload.thumbnail }));
+}
+var proofSchema = external_exports.object({
+  output: external_exports.string(),
+  sha256: external_exports.string().regex(HEX),
+  fullDecode: external_exports.literal(true),
+  width: external_exports.literal(2160),
+  height: external_exports.literal(3840),
+  frames: external_exports.number().int().positive(),
+  frameRate: external_exports.union([external_exports.literal(30), external_exports.literal(60)]),
+  durationSeconds: external_exports.union([external_exports.number(), external_exports.string().max(40).regex(/^\d+(?:\.\d+)?$/)]).transform(Number),
+  audio: external_exports.object({ matchesSource: external_exports.literal(true), sourceSha256: external_exports.string().regex(HEX), sampleRate: external_exports.literal(48e3) }).passthrough(),
+  release: external_exports.object({ revision, timingSha256: external_exports.string().regex(HEX) }).strict().optional()
+}).passthrough();
+async function verifiedMaster(root, release, clock) {
+  const bytes = await readBounded(await confined(root, release.native.verification));
+  const proof = proofSchema.parse(JSON.parse(bytes.toString("utf8").replace(/^\uFEFF/, "")));
+  const qualified = proof.release ? proof.release.revision === release.revision && proof.release.timingSha256 === release.timing.sha256 : release.native.verificationSha256 === sha256(bytes);
+  if (!qualified || import_node_path4.default.posix.basename(proof.output.replaceAll("\\", "/")) !== import_node_path4.default.posix.basename(relativeFile(release.native.video)) || proof.frames !== clock.frames || proof.frameRate !== clock.frameRate || Math.abs(proof.durationSeconds - clock.frames / clock.frameRate) > 1e-6 || proof.audio.sourceSha256 !== release.approvedPreview.sha256 || proof.audio.sampleRate !== clock.sampleRate) throw new Error("The verification receipt does not match the approved assembly release.");
+  const master = await media(root, release.native.video);
+  if (master.sha256 !== proof.sha256) throw new Error("The verified native master changed. Verify the current release again.");
+  return master;
+}
+async function approvedDigests(root, manifest, gates2) {
+  const digests = [];
+  for (const gate of gates2) {
+    const review = await assemblyReview(root, manifest, gate);
+    if (review.status !== "approved") throw new Error(`AWAITING_REVIEW: ${gate} is ${review.status}. Read the current review and approve its digest through the operator CLI or editor.`);
+    digests.push({ gate, digest: review.digest });
+  }
+  return digests;
+}
+async function validateAssemblyStep(workspace, root, manifest, project, step, options) {
+  const entry = assemblySteps.find((item) => item.id === step);
+  if (!entry || options.times || options.quality) throw new Error("Cinematic Assembly accepts check, verify and package without rendering options. Author and render the approved scene with the MotionGraphics renderer.");
+  if (manifest.project !== project || manifest.sourceWorkspace !== workspace.sourceWorkspace || sha256(await readBounded(await confined(root, PLAN))) !== manifest.planSha256) throw new Error("The assembly runtime no longer matches its saved plan or source.");
+  const expected = new Set(sourceFiles);
+  if (manifest.sourcePins.length !== expected.size) throw new Error("Assembly source pins are incomplete.");
+  for (const pin of manifest.sourcePins) {
+    if (!expected.delete(pin.path) || sha256(await readBounded(await confined(workspace.sourceWorkspace, pin.path))) !== pin.sha256) throw new Error(`Assembly source changed since scaffolding: ${pin.path}`);
+  }
+  return { step: entry.id, approvals: await approvedDigests(root, manifest, entry.requiredGates) };
+}
+var probeSchema = external_exports.object({ streams: external_exports.array(external_exports.object({ codec_type: external_exports.string(), codec_name: external_exports.string(), width: external_exports.number().optional(), height: external_exports.number().optional(), avg_frame_rate: external_exports.string().optional(), r_frame_rate: external_exports.string().optional(), nb_read_frames: external_exports.string().optional(), sample_rate: external_exports.string().optional(), channels: external_exports.number().optional(), time_base: external_exports.string().optional(), start_pts: external_exports.number().optional(), duration_ts: external_exports.number().optional() })) });
+var inputArgs = ["-protocol_whitelist", "file,pipe", "-enable_drefs", "0", "-f", "mov", "-i"];
+async function inspectVideo(file2, clock, tools, invoke, native) {
+  const { streams } = probeSchema.parse(JSON.parse(await invoke(tools.ffprobe, ["-v", "error", ...inputArgs, file2, "-show_entries", "stream=codec_type,codec_name,width,height,avg_frame_rate,r_frame_rate,sample_rate,channels,time_base,start_pts,duration_ts", "-of", "json"], 3e4)));
+  const videos = streams.filter((stream) => stream.codec_type === "video");
+  const audios = streams.filter((stream) => stream.codec_type === "audio");
+  const video = videos[0];
+  const audio = audios[0];
+  const timing = (stream) => {
+    const parts = stream?.time_base?.match(/^(\d+)\/(\d+)$/);
+    if (!parts || stream?.duration_ts === void 0 || stream.start_pts === void 0) throw new Error("Video or audio timing metadata is missing.");
+    const tick2 = Number(parts[1]) / Number(parts[2]);
+    if (!Number.isFinite(tick2) || tick2 <= 0) throw new Error("Malformed stream time base.");
+    return { start: stream.start_pts * tick2, duration: stream.duration_ts * tick2, timeBase: parts };
+  };
+  const expectedDuration = clock.frames / clock.frameRate;
+  if (videos.length !== 1 || audios.length !== 1 || !video?.width || !video.height || video.width * 16 !== video.height * 9 || video.codec_name !== "h264" || video.avg_frame_rate !== `${clock.frameRate}/1` || video.r_frame_rate !== `${clock.frameRate}/1` || timing(video).start !== 0 || Math.abs(timing(video).duration - expectedDuration) > 1e-6) throw new Error("Expected a zero-origin CFR portrait H.264 preview or master matching the release clock.");
+  if (native && (video.width !== native.width || video.height !== native.height)) throw new Error("The assembly master must be native 2160 \xD7 3840.");
+  if (!audio || audio.codec_name !== "aac" || Number(audio.sample_rate) !== clock.sampleRate || Math.abs(timing(audio).duration - expectedDuration) > 1e-6 || timing(audio).start !== 0) throw new Error("Expected an aligned 48 kHz AAC Foley mix matching the approved clock.");
+  const videoTimes = (await invoke(tools.ffprobe, ["-v", "error", ...inputArgs, file2, "-select_streams", "v:0", "-show_entries", "frame=best_effort_timestamp", "-of", "csv=p=0"], 18e4, true)).trim().split(/\r?\n/).filter(Boolean);
+  const { timeBase } = timing(video);
+  const [tick, seconds] = [BigInt(timeBase[1]), BigInt(timeBase[2])];
+  if (videoTimes.length !== clock.frames || videoTimes.some((row, index) => {
+    const timestamp = /^(-?\d+),?$/.exec(row)?.[1];
+    return timestamp === void 0 || BigInt(timestamp) * tick * BigInt(clock.frameRate) !== BigInt(index) * seconds;
+  })) throw new Error("Decoded video timestamps do not match the exact frame grid.");
+  await invoke(tools.ffmpeg, ["-nostdin", "-v", "error", "-xerror", ...inputArgs, file2, "-map", "0:v:0", "-map", "0:a:0", "-f", "null", "-"], 18e4);
+  const audioHash = (await invoke(tools.ffmpeg, ["-nostdin", "-v", "error", ...inputArgs, file2, "-map", "0:a:0", "-c", "copy", "-f", "hash", "-hash", "sha256", "-"], 6e4)).trim().match(/^SHA256=([a-f0-9]{64})$/)?.[1];
+  if (!audioHash) throw new Error("Could not hash the encoded Foley stream.");
+  const packetTimes = (await invoke(tools.ffprobe, ["-v", "error", ...inputArgs, file2, "-select_streams", "a:0", "-show_entries", "packet=pts,dts,duration:packet_side_data=side_data_type,skip_samples,discard_padding,skip_reason,discard_reason", "-of", "csv=p=0"], 6e4, true)).trim();
+  if (!/^-?\d+,/.test(packetTimes)) throw new Error("Could not read the encoded Foley packet timing.");
+  return { width: video.width, height: video.height, audioHash, audioTiming: sha256(timing(audio).timeBase[0] + "\n" + packetTimes.replaceAll("\r\n", "\n")), channels: audio.channels };
+}
+async function executeAssemblyStep(root, workspace, project, manifest, { step, approvals }, tools, invoke, context) {
+  const { release, clock, preview, digest } = await readRelease(root);
+  const insistOnApprovedInputs = async () => {
+    const current = await approvedDigests(root, manifest, approvals.map((approval) => approval.gate));
+    if (current.some((approval, index) => approval.digest !== approvals[index]?.digest) || (await readRelease(root)).digest !== digest) throw new Error("Release or approved inputs changed during the assembly job.");
+    context.signal.throwIfAborted();
+  };
+  await insistOnApprovedInputs();
+  const approved = await inspectVideo(preview, clock, tools, invoke);
+  if (step === "check") {
+    await insistOnApprovedInputs();
+    return { preview, frames: clock.frames, frameRate: clock.frameRate, audioSha256: approved.audioHash, fullDecode: true };
+  }
+  context.progress(0.45);
+  const native = await media(root, release.native.video);
+  const decoded = await inspectVideo(native.file, clock, tools, invoke, release.native);
+  if (approved.audioHash !== decoded.audioHash || approved.channels !== decoded.channels || approved.audioTiming !== decoded.audioTiming) throw new Error("The native master must preserve the approved preview\u2019s encoded Foley payload and packet timing.");
+  if (step === "package") {
+    if ((await verifiedMaster(root, release, clock)).sha256 !== native.sha256) throw new Error("The master changed after the package job verified the media.");
+    const { cover, guide, upload } = await validatedUpload(root, release, clock.frames);
+    const stage = `.scene-motion/assembly-jobs/${context.jobId}`;
+    await mkdirSafe(import_node_path4.default.join(root, stage));
+    const candidate = import_node_path4.default.join(root, stage, "upload.zip");
+    const output2 = import_node_path4.default.join(root, "out", `${release.revision}-upload.zip`);
+    const imageProbe = probeSchema.parse(JSON.parse(await invoke(tools.ffprobe, ["-v", "error", "-protocol_whitelist", "file,pipe", "-f", "mjpeg", "-i", cover.file, "-show_entries", "stream=codec_type,codec_name,width,height", "-of", "json"], 2e4)));
+    const image = imageProbe.streams[0];
+    if (imageProbe.streams.length !== 1 || image?.codec_name !== "mjpeg" || !image.width || !image.height || image.width * 16 !== image.height * 9) throw new Error("The reviewed cover must be a portrait 9:16 JPEG.");
+    const helper = await readBounded(await confined(workspace.sourceWorkspace, PACKAGER), 16 * 1024);
+    if (sha256(helper) !== manifest.sourcePins.find((pin) => pin.path === PACKAGER)?.sha256) throw new Error("The assembly packager has changed since scaffolding.");
+    const staged = [];
+    try {
+      const snapshot = async (file2, hash4) => {
+        const to = `${stage}/${import_node_path4.default.basename(file2)}`;
+        await (0, import_promises5.copyFile)(file2, import_node_path4.default.join(root, to), import_node_fs2.constants.COPYFILE_EXCL);
+        staged.push(to);
+        return (await checkedMedia(root, { path: to, sha256: hash4 })).file;
+      };
+      const stagedMaster = await snapshot(native.file, native.sha256);
+      const stagedCover = await snapshot(cover.file, upload.thumbnail.sha256);
+      const stagedGuide = await snapshot(guide.file, upload.guide.sha256);
+      await invoke(tools.python, ["-I", "-B", "-c", helper.toString("utf8").replace(/^\uFEFF/, ""), "--video", stagedMaster, "--cover", stagedCover, "--upload", stagedGuide, "--output", candidate], 18e4);
+      staged.push(`${stage}/upload.zip`);
+      const zip = await media(root, `${stage}/upload.zip`);
+      await mkdirSafe(import_node_path4.default.dirname(output2));
+      await insistOnApprovedInputs();
+      await (0, import_promises5.link)(zip.file, output2);
+      return { output: output2, sha256: zip.sha256, verifiedMaster: native.sha256 };
+    } finally {
+      for (const file2 of staged) await (0, import_promises5.unlink)(await confined(root, file2));
+    }
+  }
+  const receipt = {
+    schemaVersion: 1,
+    project,
+    revision: release.revision,
+    relativeOutput: release.native.video,
+    output: import_node_path4.default.basename(native.file),
+    sha256: native.sha256,
+    timingSha256: release.timing.sha256,
+    previewSha256: release.approvedPreview.sha256,
+    fullDecode: true,
+    width: decoded.width,
+    height: decoded.height,
+    frames: clock.frames,
+    frameRate: clock.frameRate,
+    durationSeconds: clock.frames / clock.frameRate,
+    audio: { matchesSource: true, sourceSha256: release.approvedPreview.sha256, sampleRate: clock.sampleRate, sha256: decoded.audioHash, packetTimingSha256: decoded.audioTiming },
+    release: { revision: release.revision, timingSha256: release.timing.sha256 }
+  };
+  await insistOnApprovedInputs();
+  if ((await media(root, release.native.video)).sha256 !== native.sha256) throw new Error("The native master changed while verifying.");
+  const receiptPath = release.native.verification;
+  const existing = await confined(root, receiptPath).catch((error62) => {
+    if (error62.code !== "ENOENT") throw error62;
+    return void 0;
+  });
+  if (existing && (await jsonFile(existing)).project !== project) {
+    if ((await verifiedMaster(root, release, clock)).sha256 !== native.sha256) throw new Error("The source receipt does not match the master.");
+  } else if (release.native.verificationSha256) {
+    if (!existing || (await verifiedMaster(root, release, clock)).sha256 !== native.sha256) throw new Error("The historical receipt does not match the master.");
+  } else {
+    await writeJson(root, receiptPath, receipt, !existing);
+  }
+  return { ...receipt, output: native.file, receipt: import_node_path4.default.join(root, receiptPath) };
+}
+
 // packages/core/src/connections.ts
-var import_node_fs2 = require("node:fs");
+var import_node_fs3 = require("node:fs");
 
 // node_modules/jsonc-parser/lib/esm/impl/scanner.js
 var CharacterCodes;
@@ -20891,7 +21228,7 @@ var CONNECTION_HOSTS = Object.freeze({
 });
 var MAX_CONFIG = 512 * 1024;
 var MAX_RECEIPT = 24 * 1024;
-var noFollow2 = import_node_fs2.constants.O_NOFOLLOW ?? 0;
+var noFollow2 = import_node_fs3.constants.O_NOFOLLOW ?? 0;
 
 // packages/core/src/connection-probe.ts
 var LIMIT = 512 * 1024;
@@ -20901,7 +21238,6 @@ var VERSION2 = "0.1.0";
 var ID5 = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 var formats = ["16:9", "9:16", "1:1", "4:5"];
 var dimensions = { "16:9": [1920, 1080], "9:16": [1080, 1920], "1:1": [1080, 1080], "4:5": [1080, 1350] };
-var privateStyles = /* @__PURE__ */ new Set(["byte-framed", "wise-lifestyle", "everyday-mechanics-lab"]);
 var heldStyles = /* @__PURE__ */ new Set(["body-journey-3d", "body-xray-flat", "true-crime-3d", "funny-story-3d", "stickman-survival", "paper-history"]);
 var excludedStyles = /* @__PURE__ */ new Set(["opuscar-look"]);
 var candidateStyles = /* @__PURE__ */ new Set([
@@ -20915,6 +21251,7 @@ var candidateStyles = /* @__PURE__ */ new Set([
   "3d-realistic-explainer",
   "beat-synced-reel",
   "cinematic-3d",
+  "cinematic-assembly",
   "data-viz-maps",
   "hand-painted-cartoon",
   "kinetic-typography",
@@ -20929,7 +21266,7 @@ var candidateStyles = /* @__PURE__ */ new Set([
   "whiteboard-sketch",
   "documentary-story"
 ]);
-var blockedSkills = /* @__PURE__ */ new Set([...privateStyles, "remote-render"]);
+var infrastructureSkills = /* @__PURE__ */ new Set(["remote-render"]);
 var maximumRead = 512 * 1024;
 var SceneMotionError = class extends Error {
   constructor(code, message) {
@@ -20947,24 +21284,24 @@ function validateId(value, label = "id") {
   return value;
 }
 function inside3(root, candidate) {
-  const relative = import_node_path4.default.relative(root, candidate);
-  return relative === "" || !relative.startsWith(`..${import_node_path4.default.sep}`) && relative !== ".." && !import_node_path4.default.isAbsolute(relative);
+  const relative = import_node_path5.default.relative(root, candidate);
+  return relative === "" || !relative.startsWith(`..${import_node_path5.default.sep}`) && relative !== ".." && !import_node_path5.default.isAbsolute(relative);
 }
 function relativePath(value) {
   const normalized = value.replaceAll("\\", "/");
-  if (import_node_path4.default.isAbsolute(normalized) || /^[A-Za-z]:/.test(normalized) || normalized.split("/").some((p) => p === ".." || p === "")) fail4("UNSAFE_PATH", `Expected a bounded relative path: ${value}`);
+  if (import_node_path5.default.isAbsolute(normalized) || /^[A-Za-z]:/.test(normalized) || normalized.split("/").some((p) => p === ".." || p === "")) fail4("UNSAFE_PATH", `Expected a bounded relative path: ${value}`);
   return normalized;
 }
 async function existingInside(root, relative) {
-  const target = import_node_path4.default.resolve(root, relativePath(relative));
+  const target = import_node_path5.default.resolve(root, relativePath(relative));
   if (!inside3(root, target)) fail4("UNSAFE_PATH", "Path leaves the selected workspace.");
-  const canonical = await (0, import_promises5.realpath)(target);
+  const canonical = await (0, import_promises6.realpath)(target);
   if (!inside3(root, canonical)) fail4("UNSAFE_PATH", `Symbolic link leaves the selected workspace: ${relative}`);
   return canonical;
 }
 async function boundedRead(file2) {
-  if ((await (0, import_promises5.stat)(file2)).size > maximumRead) fail4("FILE_TOO_LARGE", `File exceeds the ${maximumRead}-byte read limit: ${file2}`);
-  return (0, import_promises5.readFile)(file2, "utf8");
+  if ((await (0, import_promises6.stat)(file2)).size > maximumRead) fail4("FILE_TOO_LARGE", `File exceeds the ${maximumRead}-byte read limit: ${file2}`);
+  return (0, import_promises6.readFile)(file2, "utf8");
 }
 async function readInside(root, relative) {
   return boundedRead(await existingInside(root, relative));
@@ -20987,10 +21324,10 @@ async function readJson2(file2) {
   }
 }
 function hash3(text3) {
-  return (0, import_node_crypto4.createHash)("sha256").update(text3).digest("hex");
+  return (0, import_node_crypto5.createHash)("sha256").update(text3).digest("hex");
 }
 function parseFrontMatter(markdown) {
-  const lines = markdown.replace(/^\uFEFF/, "").split(/\r?\n/);
+  const lines = markdown.replace(/^\uFEFF/, "").split(/\r*\n/);
   if (lines[0]?.trim() !== "---") fail4("INVALID_CARD", "Style card must start with front matter.");
   const end = lines.findIndex((line, index) => index > 0 && line.trim() === "---");
   if (end < 0 || end > 100) fail4("INVALID_CARD", "Style card front matter must close within 100 lines.");
@@ -21012,7 +21349,7 @@ function parseFrontMatter(markdown) {
   }
   return result;
 }
-function disposition(id3) {
+function disposition(id3, privateStyles = /* @__PURE__ */ new Set()) {
   if (privateStyles.has(id3)) return { tier: "private", reason: "Personal channel identity. Available only in explicitly enabled local private mode." };
   if (heldStyles.has(id3)) return { tier: "held", reason: "Underlying faceless-kit redistribution permission is unresolved; withheld from this product." };
   if (excludedStyles.has(id3)) return { tier: "excluded", reason: "Reference-library permission does not cover product distribution; excluded." };
@@ -21023,53 +21360,51 @@ var RuntimeSchema = external_exports.object({ hyperframesPackage: external_expor
 var ConfigSchema = external_exports.object({ version: external_exports.literal(1), sourceWorkspace: external_exports.string().min(1).optional(), projectsRoot: external_exports.string().min(1).optional(), packsRoot: external_exports.string().min(1).optional(), channelsRoot: external_exports.string().min(1).optional(), includePrivate: external_exports.boolean().optional(), runtime: RuntimeSchema.optional() }).strict();
 var optionalId = external_exports.string().min(1).max(64).regex(ID5).optional();
 var ProjectSchema = external_exports.object({ name: external_exports.string().min(1).max(64).regex(ID5), style: optionalId, format: external_exports.enum(formats).optional(), topic: external_exports.string().trim().min(1).max(2e3).refine((value) => !/[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(value), "Topic contains control characters."), engine: optionalId, channel: optionalId, workflow: optionalId }).strict();
-async function configuration(options) {
+async function configuration(options = {}, userHome = (0, import_node_os.homedir)(), workingDirectory = process.cwd()) {
   if (options.isolatedConfig) {
     if (options.configPath) fail4("INVALID_INPUT", "Isolated connections use explicit paths, without a configuration file.");
-    return { config: void 0, configBase: process.cwd() };
+    return { config: void 0, configBase: workingDirectory };
   }
-  let config2;
   const configPath = options.configPath ?? (process.env.SCENE_MOTION_CONFIG || void 0);
-  const selectedConfig = import_node_path4.default.resolve(configPath ?? import_node_path4.default.join(process.cwd(), "scene-motion.config.json"));
-  if (configPath || !(options.skipCwdConfig || options.workspace || process.env.SCENE_MOTION_WORKSPACE)) {
+  const candidates = configPath ? [import_node_path5.default.resolve(workingDirectory, configPath)] : options.skipCwdConfig || options.workspace || process.env.SCENE_MOTION_WORKSPACE ? [] : [import_node_path5.default.join(workingDirectory, "scene-motion.config.json"), import_node_path5.default.join(userHome, ".scene-motion", "scene-motion.config.json")];
+  for (const candidate of candidates) {
     try {
-      config2 = ConfigSchema.parse(await readJson2(selectedConfig));
+      return { config: ConfigSchema.parse(await readJson2(candidate)), configBase: import_node_path5.default.dirname(candidate) };
     } catch (error62) {
       if (error62.code !== "ENOENT" || configPath) throw error62;
     }
   }
-  const configBase = import_node_path4.default.dirname(selectedConfig);
-  return { config: config2, configBase };
+  return { config: void 0, configBase: workingDirectory };
 }
 async function openWorkspace(options = {}) {
   const { config: config2, configBase } = await configuration(options);
-  const selectedSource = options.workspace ?? (options.isolatedConfig ? void 0 : process.env.SCENE_MOTION_WORKSPACE || void 0) ?? (config2?.sourceWorkspace ? import_node_path4.default.resolve(configBase, config2.sourceWorkspace) : void 0);
+  const selectedSource = options.workspace ?? (options.isolatedConfig ? void 0 : process.env.SCENE_MOTION_WORKSPACE || void 0) ?? (config2?.sourceWorkspace ? import_node_path5.default.resolve(configBase, config2.sourceWorkspace) : void 0);
   if (!selectedSource) fail4("WORKSPACE_REQUIRED", "Select the MotionGraphics content workspace using --workspace, SCENE_MOTION_WORKSPACE, or scene-motion.config.json.");
-  const source = await (0, import_promises5.realpath)(import_node_path4.default.resolve(selectedSource));
-  if (!(await (0, import_promises5.stat)(source)).isDirectory()) fail4("INVALID_WORKSPACE", "Content workspace must be a directory.");
-  const projects = import_node_path4.default.resolve(options.projectsRoot ?? (options.isolatedConfig ? void 0 : process.env.SCENE_MOTION_PROJECTS || void 0) ?? (config2?.projectsRoot ? import_node_path4.default.resolve(configBase, config2.projectsRoot) : import_node_path4.default.join((0, import_node_os.homedir)(), "SceneMotionProjects")));
+  const source = await (0, import_promises6.realpath)(import_node_path5.default.resolve(selectedSource));
+  if (!(await (0, import_promises6.stat)(source)).isDirectory()) fail4("INVALID_WORKSPACE", "Content workspace must be a directory.");
+  const projects = import_node_path5.default.resolve(options.projectsRoot ?? (options.isolatedConfig ? void 0 : process.env.SCENE_MOTION_PROJECTS || void 0) ?? (config2?.projectsRoot ? import_node_path5.default.resolve(configBase, config2.projectsRoot) : import_node_path5.default.join((0, import_node_os.homedir)(), "SceneMotionProjects")));
   if (inside3(source, projects) || inside3(projects, source)) fail4("UNSAFE_OUTPUT", "Choose a projects root outside and separate from the authoritative content workspace.");
   const configuredRuntime = RuntimeSchema.parse(options.runtime ?? config2?.runtime ?? {});
-  const runtime = Object.fromEntries(Object.entries(configuredRuntime).map(([key, value]) => [key, import_node_path4.default.resolve(options.runtime ? process.cwd() : configBase, value)]));
-  const channels = import_node_path4.default.resolve(options.channelsRoot ?? (options.isolatedConfig ? void 0 : process.env.SCENE_MOTION_CHANNELS || void 0) ?? (config2?.channelsRoot ? import_node_path4.default.resolve(configBase, config2.channelsRoot) : defaultChannelsRoot()));
+  const runtime = Object.fromEntries(Object.entries(configuredRuntime).map(([key, value]) => [key, import_node_path5.default.resolve(options.runtime ? process.cwd() : configBase, value)]));
+  const channels = import_node_path5.default.resolve(options.channelsRoot ?? (options.isolatedConfig ? void 0 : process.env.SCENE_MOTION_CHANNELS || void 0) ?? (config2?.channelsRoot ? import_node_path5.default.resolve(configBase, config2.channelsRoot) : defaultChannelsRoot()));
   const canonicalChannels = await canonicalTarget(channels);
   if ([channels, canonicalChannels].some((candidate) => inside3(source, candidate) || inside3(candidate, source))) fail4("UNSAFE_OUTPUT", "Choose a channel profile store outside and separate from the authoritative content workspace.");
   return new SceneMotionWorkspace(source, projects, options.includePrivate ?? config2?.includePrivate ?? false, runtime, channels);
 }
 function defaultChannelsRoot() {
-  return import_node_path4.default.join((0, import_node_os.homedir)(), ".scene-motion", "channels");
+  return import_node_path5.default.join((0, import_node_os.homedir)(), ".scene-motion", "channels");
 }
 async function canonicalTarget(target) {
   const remainder = [];
-  let current = import_node_path4.default.resolve(target);
+  let current = import_node_path5.default.resolve(target);
   for (; ; ) {
     try {
-      return import_node_path4.default.join(await (0, import_promises5.realpath)(current), ...remainder.reverse());
+      return import_node_path5.default.join(await (0, import_promises6.realpath)(current), ...remainder.reverse());
     } catch (error62) {
       if (error62.code !== "ENOENT") throw error62;
-      const parent = import_node_path4.default.dirname(current);
-      if (parent === current) return import_node_path4.default.resolve(target);
-      remainder.push(import_node_path4.default.basename(current));
+      const parent = import_node_path5.default.dirname(current);
+      if (parent === current) return import_node_path5.default.resolve(target);
+      remainder.push(import_node_path5.default.basename(current));
       current = parent;
     }
   }
@@ -21096,6 +21431,32 @@ var SceneMotionWorkspace = class {
   includePrivate;
   runtimeOptions;
   channelsRoot;
+  privateChannelStylesCache;
+  /**
+   * Maps each private channel style (the `rules` skill named by a source
+   * workspace profile whose `private` is not false) to that profile's id.
+   * Only the source's channels/ folder counts, never the user store. An
+   * unreadable profile fails closed: its folder id is treated as private.
+   */
+  privateChannelStyles() {
+    this.privateChannelStylesCache ??= (async () => {
+      const styles = /* @__PURE__ */ new Map();
+      for (const entry of await this.channelEntries(this.sourceWorkspace, "workspace")) {
+        if (!entry.valid || !entry.profile) {
+          if (!styles.has(entry.id)) styles.set(entry.id, entry.id);
+          continue;
+        }
+        const { rules, private: personal } = entry.profile;
+        if (rules && personal !== false && !styles.has(rules)) styles.set(rules, entry.id);
+      }
+      return styles;
+    })();
+    return this.privateChannelStylesCache;
+  }
+  async skillVisibility() {
+    const privateStyles = await this.privateChannelStyles();
+    return (id3) => privateStyles.has(id3) ? this.includePrivate : !infrastructureSkills.has(id3);
+  }
   async enginesData() {
     const json2 = JSON.parse(await readInside(this.sourceWorkspace, ".github/skills/video-launcher/engines.json"));
     const entry = external_exports.object({ label: external_exports.string(), skills: external_exports.array(external_exports.string().regex(ID5)) }).passthrough();
@@ -21105,14 +21466,15 @@ var SceneMotionWorkspace = class {
     return Promise.all(Object.entries(await this.enginesData()).map(async ([id3, data]) => ({ id: id3, label: data.label, skills: data.skills, templatePath: `engines/${id3}`, exists: await existsInside(this.sourceWorkspace, `engines/${id3}`) })));
   }
   async cards() {
-    const files = (await (0, import_promises5.readdir)(await existingInside(this.sourceWorkspace, "styles"), { withFileTypes: true })).filter((file2) => file2.isFile() && file2.name.endsWith(".md") && file2.name !== "README.md").map((file2) => `styles/${file2.name}`);
-    const skills = await (0, import_promises5.readdir)(await existingInside(this.sourceWorkspace, ".github/skills"), { withFileTypes: true });
+    const files = (await (0, import_promises6.readdir)(await existingInside(this.sourceWorkspace, "styles"), { withFileTypes: true })).filter((file2) => file2.isFile() && file2.name.endsWith(".md") && file2.name !== "README.md").map((file2) => `styles/${file2.name}`);
+    const skills = await (0, import_promises6.readdir)(await existingInside(this.sourceWorkspace, ".github/skills"), { withFileTypes: true });
     for (const skill of skills) {
       if (!skill.isDirectory() || !ID5.test(skill.name)) continue;
       const cardPath = `.github/skills/${skill.name}/style.md`;
       if (await existsInside(this.sourceWorkspace, cardPath)) files.push(cardPath);
     }
     const engines = await this.enginesData();
+    const privateStyles = new Set((await this.privateChannelStyles()).keys());
     const seen = /* @__PURE__ */ new Set();
     const cards = [];
     for (const sourcePath of files.sort()) {
@@ -21132,7 +21494,7 @@ var SceneMotionWorkspace = class {
       const id3 = validateId(string4("style"), "style");
       if (seen.has(id3)) fail4("INVALID_CARD", `Duplicate style id: ${id3}`);
       seen.add(id3);
-      if (sourcePath.startsWith("styles/") && import_node_path4.default.posix.basename(sourcePath, ".md") !== id3) fail4("INVALID_CARD", `${sourcePath}: filename must match ${id3}.`);
+      if (sourcePath.startsWith("styles/") && import_node_path5.default.posix.basename(sourcePath, ".md") !== id3) fail4("INVALID_CARD", `${sourcePath}: filename must match ${id3}.`);
       const engine = validateId(string4("engine"), "engine");
       if (!Object.hasOwn(engines, engine)) fail4("INVALID_CARD", `${id3}: unknown engine ${engine}.`);
       const alternateEngine = typeof raw["alt-engine"] === "string" && raw["alt-engine"] !== "none" ? validateId(raw["alt-engine"], "alternate engine") : void 0;
@@ -21142,7 +21504,7 @@ var SceneMotionWorkspace = class {
       const cardFormats = list("formats");
       if (!cardFormats.length || cardFormats.some((value) => !formats.includes(value))) fail4("INVALID_CARD", `${id3}: invalid formats.`);
       string4("reference");
-      cards.push({ id: id3, title: string4("title"), bestFor: string4("best-for"), engine, formats: cardFormats, licence: string4("licence"), sourcePath, disposition: disposition(id3), alternateEngine, ownSkills, altSkills, needsRaw: list("needs").map(relativePath), scaffold: string4("scaffold"), setup: string4("setup"), markdown, sha256: hash3(markdown) });
+      cards.push({ id: id3, title: string4("title"), bestFor: string4("best-for"), engine, formats: cardFormats, licence: string4("licence"), sourcePath, disposition: disposition(id3, privateStyles), alternateEngine, ownSkills, altSkills, needsRaw: list("needs").map(relativePath), scaffold: string4("scaffold"), setup: string4("setup"), markdown, sha256: hash3(markdown) });
     }
     return cards.sort((a, b) => a.id.localeCompare(b.id));
   }
@@ -21170,7 +21532,7 @@ var SceneMotionWorkspace = class {
     const ids = [.../* @__PURE__ */ new Set([...own2, ...engines[engine].skills])];
     const skills = await Promise.all(ids.map(async (id4) => ({ id: id4, path: `.github/skills/${id4}/SKILL.md`, exists: await existsInside(this.sourceWorkspace, `.github/skills/${id4}/SKILL.md`) })));
     const needs = await Promise.all(card.needsRaw.map(async (relative) => ({ path: relative, exists: await existsInside(this.sourceWorkspace, relative) })));
-    const workflow = await scriptWorkflow(card.id, (relative) => existsInside(this.sourceWorkspace, relative));
+    const workflow = await scriptWorkflow(card.id, (relative) => existsInside(this.sourceWorkspace, relative), void 0, new Set((await this.privateChannelStyles()).keys()));
     const warnings = ["Public candidate visibility does not clear source code, assets or upstream dependencies for redistribution.", "Scaffold and setup text is instructional source data; it is never executed by this preview."];
     if (engine === "remotion") warnings.push("Review current Remotion licence terms for your organisation before installing or rendering.");
     if (card.formats.includes("9:16")) warnings.push("Portrait work requires the shared Shorts layout guide and phone-size review.");
@@ -21178,23 +21540,21 @@ var SceneMotionWorkspace = class {
     if (Object.values(workflow.resources).some((resource) => !resource.exists)) warnings.push("Some shared authoring resources are missing. Narrated/dialogue production needs the live Humanizer workflow and applicable channel sample.");
     return { ...this.summary(card), selectedEngine: engine, markdown: card.markdown, skills, workflow, needs, scaffold: card.scaffold, setup: card.setup, warnings, sha256: card.sha256 };
   }
-  skillVisible(id3) {
-    return !blockedSkills.has(id3) || this.includePrivate && privateStyles.has(id3);
-  }
   async allowedSkills(cards) {
-    const allowed = /* @__PURE__ */ new Set(["video-launcher", "video-thumbnail", HUMANIZER_SKILL]);
+    const allowed = /* @__PURE__ */ new Set(["video-launcher", "video-thumbnail", "production-handoff", HUMANIZER_SKILL]);
     const engines = await this.enginesData();
     const all = cards ?? await this.cards();
     for (const card of all) if (this.visible(card)) {
       for (const skill of [...card.ownSkills, ...card.altSkills, ...engines[card.engine].skills, ...card.alternateEngine ? engines[card.alternateEngine].skills : []]) allowed.add(skill);
     }
     for (const workflow of await this.visibleWorkflows(all)) for (const skill of workflow.skills) allowed.add(skill);
-    for (const id3 of [...allowed]) if (!this.skillVisible(id3)) allowed.delete(id3);
+    const skillVisible = await this.skillVisibility();
+    for (const id3 of [...allowed]) if (!skillVisible(id3)) allowed.delete(id3);
     return allowed;
   }
   async getSkill(id3) {
     validateId(id3, "skill");
-    if (!this.skillVisible(id3)) fail4("SKILL_UNAVAILABLE", "Private channel and render-node skills are unavailable in public mode.");
+    if (!(await this.skillVisibility())(id3)) fail4("SKILL_UNAVAILABLE", "Private channel and render-node skills are unavailable in public mode.");
     if (!(await this.allowedSkills()).has(id3)) fail4("SKILL_UNAVAILABLE", `Skill '${id3}' is outside the visible style bundles and named workflows.`);
     const relative = skillRefPath(id3);
     return { id: id3, path: relative, content: await readInside(this.sourceWorkspace, relative) };
@@ -21217,12 +21577,13 @@ var SceneMotionWorkspace = class {
     const file2 = await this.workflowsData();
     if (!file2) return [];
     const visibleStyles = new Set((cards ?? await this.cards()).filter((card) => this.visible(card)).map((card) => card.id));
+    const skillVisible = await this.skillVisibility();
     const result = [];
     for (const [id3, entry] of Object.entries(file2.workflows).sort(([a], [b]) => a.localeCompare(b))) {
       const styles = entry.styles.filter((style) => visibleStyles.has(style));
       if (entry.styles.length && !styles.length) continue;
       const defaultStyle = entry.defaultStyle === null || visibleStyles.has(entry.defaultStyle) ? entry.defaultStyle : styles[0] ?? null;
-      result.push({ id: id3, title: entry.title, summary: entry.summary, formats: entry.formats, defaultStyle, styles, skills: entry.skills.filter((skill) => this.skillVisible(skill)), steps: entry.steps, scaffold: entry.scaffold ?? "style" });
+      result.push({ id: id3, ...entry, defaultStyle, styles, skills: entry.skills.filter((skill) => skillVisible(skill)), scaffold: entry.scaffold ?? "style" });
     }
     return result;
   }
@@ -21236,39 +21597,40 @@ var SceneMotionWorkspace = class {
     const file2 = await this.workflowsData();
     const workflow = (await this.visibleWorkflows()).find((item) => item.id === id3);
     if (!file2 || !workflow) fail4("WORKFLOW_UNAVAILABLE", `Workflow '${id3}' is unavailable in this visibility mode. Use workflows to see the named workflows.`);
-    const skills = await Promise.all(workflow.skills.map(async (skill) => ({ id: skill, path: skillRefPath(skill), exists: await existsInside(this.sourceWorkspace, skillRefPath(skill)) })));
-    const steps3 = workflow.steps.map((step) => ({ id: step, instruction: file2.steps[step] }));
+    const { skills: skillIds, steps: stepIds, ...summary } = workflow;
+    const skills = await Promise.all(skillIds.map(async (skill) => ({ id: skill, path: skillRefPath(skill), exists: await existsInside(this.sourceWorkspace, skillRefPath(skill)) })));
+    const steps3 = stepIds.map((step) => ({ id: step, instruction: file2.steps[step] }));
     const warnings = ["Workflow steps are instructions for the assistant and user; Scene Motion never executes them. Review gates still apply."];
     if (skills.some((skill) => !skill.exists)) warnings.push("Some workflow skills are missing. Restore them in the content workspace before production.");
     if (workflow.scaffold === "folder") warnings.push("This workflow can start as a task folder. Its skills and steps guide the work; the task has no renderer.");
     else if (!workflow.styles.length) warnings.push("This workflow lists no styles. Choose any visible style when planning a production from it.");
-    return { id: id3, title: workflow.title, summary: workflow.summary, formats: workflow.formats, defaultStyle: workflow.defaultStyle, styles: workflow.styles, skills, steps: steps3, scaffold: workflow.scaffold, sourcePath: WORKFLOWS_PATH, warnings };
+    return { ...summary, skills, steps: steps3, sourcePath: WORKFLOWS_PATH, warnings };
   }
   async channelEntries(root, source) {
     let canonicalRoot;
     let folder;
     try {
-      canonicalRoot = source === "user" ? await (0, import_promises5.realpath)(root) : this.sourceWorkspace;
+      canonicalRoot = source === "user" ? await (0, import_promises6.realpath)(root) : this.sourceWorkspace;
       folder = source === "user" ? canonicalRoot : await existingInside(this.sourceWorkspace, "channels");
     } catch (error62) {
       if (error62.code === "ENOENT") return [];
       throw error62;
     }
-    const intendedFolder = source === "user" ? import_node_path4.default.resolve(root) : import_node_path4.default.join(canonicalRoot, "channels");
-    if (import_node_path4.default.relative(intendedFolder, folder) !== "" || source === "user" && (inside3(this.sourceWorkspace, folder) || inside3(folder, this.sourceWorkspace))) {
+    const intendedFolder = source === "user" ? import_node_path5.default.resolve(root) : import_node_path5.default.join(canonicalRoot, "channels");
+    if (import_node_path5.default.relative(intendedFolder, folder) !== "" || source === "user" && (inside3(this.sourceWorkspace, folder) || inside3(folder, this.sourceWorkspace))) {
       fail4("UNSAFE_PATH", "The channel store must be a real directory in its intended location.");
     }
     const entries = [];
-    for (const entry of (await (0, import_promises5.readdir)(folder, { withFileTypes: true })).sort((a, b) => a.name.localeCompare(b.name))) {
+    for (const entry of (await (0, import_promises6.readdir)(folder, { withFileTypes: true })).sort((a, b) => a.name.localeCompare(b.name))) {
       if (!entry.isDirectory() || !ID5.test(entry.name) || entry.name.length > 64) continue;
       const relative = source === "user" ? `${entry.name}/channel.json` : `channels/${entry.name}/channel.json`;
-      const target = import_node_path4.default.join(canonicalRoot, relative);
+      const target = import_node_path5.default.join(canonicalRoot, relative);
       const shownPath = source === "user" ? target : relative;
       const invalid = (problem) => entries.push({ id: entry.name, source, path: shownPath, valid: false, problem });
       try {
-        const meta3 = await (0, import_promises5.lstat)(target);
+        const meta3 = await (0, import_promises6.lstat)(target);
         const file2 = await existingInside(canonicalRoot, relative);
-        if (!meta3.isFile() || meta3.nlink !== 1 || import_node_path4.default.relative(target, file2) !== "") {
+        if (!meta3.isFile() || meta3.nlink !== 1 || import_node_path5.default.relative(target, file2) !== "") {
           invalid("A channel profile must be a regular, unlinked channel.json in its own folder.");
           continue;
         }
@@ -21312,11 +21674,11 @@ var SceneMotionWorkspace = class {
     return (await this.channelIndex()).map(({ profile: _profile, ...summary }) => summary);
   }
   async channelResource(relative) {
-    const target = import_node_path4.default.resolve(this.sourceWorkspace, relative);
+    const target = import_node_path5.default.resolve(this.sourceWorkspace, relative);
     try {
-      const meta3 = await (0, import_promises5.lstat)(target);
+      const meta3 = await (0, import_promises6.lstat)(target);
       const canonical = await existingInside(this.sourceWorkspace, relative);
-      return { path: relative, exists: meta3.isFile() && meta3.nlink === 1 && meta3.size <= maximumRead && import_node_path4.default.relative(target, canonical) === "" };
+      return { path: relative, exists: meta3.isFile() && meta3.nlink === 1 && meta3.size <= maximumRead && import_node_path5.default.relative(target, canonical) === "" };
     } catch (error62) {
       if (["ENOENT", "ENOTDIR"].includes(error62.code ?? "") || error62 instanceof SceneMotionError && error62.code === "UNSAFE_PATH") return { path: relative, exists: false };
       throw error62;
@@ -21364,13 +21726,13 @@ var SceneMotionWorkspace = class {
     const warnings = await this.channelWarnings(profile);
     let rules = null;
     if (profile.rules) {
-      const ownPrivateRules = entry.source === "workspace" && profile.rules === entry.id && this.skillVisible(profile.rules);
+      const ownPrivateRules = entry.source === "workspace" && profile.rules === entry.id && (await this.skillVisibility())(profile.rules);
       if (ownPrivateRules || (await this.allowedSkills()).has(profile.rules)) rules = { id: profile.rules, ...await this.channelResource(skillRefPath(profile.rules)) };
       else warnings.push(`Rules skill '${profile.rules}' is unavailable in this visibility mode.`);
     }
     const voiceSample = await this.channelVoiceSample(profile, warnings);
-    const guidance = entry.source === "workspace" && id3 === "data-fusion" ? await this.channelResource("projects/data-fusion/AGENTS.md") : void 0;
-    if (guidance && !guidance.exists) warnings.push("Data Fusion guidance is missing or is not a bounded, unlinked source file.");
+    const guidance = entry.source === "workspace" && profile.guidance ? await this.channelResource(profile.guidance.replaceAll("\\", "/")) : void 0;
+    if (guidance && !guidance.exists) warnings.push(`Channel guidance '${guidance.path}' is missing or is not a bounded, unlinked source file.`);
     if (profile.identity?.logo) warnings.push("Logo paths are recorded only; Scene Motion does not copy channel images.");
     return { id: id3, source: entry.source, path: entry.path, profile, rules, voiceSample, ...guidance ? { guidance } : {}, warnings };
   }
@@ -21385,30 +21747,30 @@ var SceneMotionWorkspace = class {
     if (Buffer.byteLength(body) > maximumRead) fail4("FILE_TOO_LARGE", `Channel profiles are limited to ${maximumRead} bytes.`);
     const warnings = await this.channelWarnings(data);
     await ensureOutputRoot(this.channelsRoot, this.sourceWorkspace);
-    const folder = import_node_path4.default.join(this.channelsRoot, data.id);
+    const folder = import_node_path5.default.join(this.channelsRoot, data.id);
     try {
-      await (0, import_promises5.mkdir)(folder);
+      await (0, import_promises6.mkdir)(folder);
     } catch (error62) {
       if (error62.code !== "EEXIST") throw error62;
     }
     await assertOutputDirectory(folder, this.sourceWorkspace);
-    const target = import_node_path4.default.join(folder, "channel.json");
+    const target = import_node_path5.default.join(folder, "channel.json");
     let existed = false;
     try {
-      if (!(await (0, import_promises5.lstat)(target)).isFile()) fail4("UNSAFE_OUTPUT", "The channel profile path is not a regular file.");
+      if (!(await (0, import_promises6.lstat)(target)).isFile()) fail4("UNSAFE_OUTPUT", "The channel profile path is not a regular file.");
       existed = true;
     } catch (error62) {
       if (error62.code !== "ENOENT") throw error62;
     }
     if (existed && options.create) fail4("CHANNEL_EXISTS", `Channel '${data.id}' already exists in the channel store. Use channel save to update it.`);
-    if (options.create) await (0, import_promises5.writeFile)(target, body, { flag: "wx", encoding: "utf8" });
+    if (options.create) await (0, import_promises6.writeFile)(target, body, { flag: "wx", encoding: "utf8" });
     else {
-      const temporary = import_node_path4.default.join(folder, `.channel.${(0, import_node_crypto4.randomUUID)()}.tmp`);
-      await (0, import_promises5.writeFile)(temporary, body, { flag: "wx", encoding: "utf8" });
+      const temporary = import_node_path5.default.join(folder, `.channel.${(0, import_node_crypto5.randomUUID)()}.tmp`);
+      await (0, import_promises6.writeFile)(temporary, body, { flag: "wx", encoding: "utf8" });
       try {
-        await (0, import_promises5.rename)(temporary, target);
+        await (0, import_promises6.rename)(temporary, target);
       } catch (error62) {
-        await (0, import_promises5.unlink)(temporary).catch(() => void 0);
+        await (0, import_promises6.unlink)(temporary).catch(() => void 0);
         throw error62;
       }
     }
@@ -21471,8 +21833,8 @@ var SceneMotionWorkspace = class {
       platform: process.platform,
       counts: { total: cards.length, visible: cards.filter((card) => this.visible(card)).length, candidate: cards.filter((card) => card.disposition.tier === "candidate").length, private: cards.filter((card) => card.disposition.tier === "private").length, held: cards.filter((card) => card.disposition.tier === "held").length, excluded: cards.filter((card) => card.disposition.tier === "excluded").length, engines: engines.length, workflows, channels },
       checks,
-      capabilities: ["source-backed catalogue", "dependency resolution", "named workflow catalogue", "user channel profile store", "production recipe planning", "isolated review document creation", "tile-explainer runtime adapter (use runtime probe)", "file-sensitive review gates", "durable cancellable local jobs"],
-      limitations: ["Only tile-explainer on HyperFrames has an execution adapter; probe installed prerequisites separately.", "Runtime installation and assistant configuration changes are separate operations.", "Linux runtime parity and other engines require separate integration evidence."]
+      capabilities: ["source-backed catalogue", "dependency resolution", "named workflow catalogue", "user channel profile store", "production recipe planning", "isolated review document creation", "tile-explainer runtime adapter (use runtime probe)", "cinematic assembly handoff", "file-sensitive review gates", "durable cancellable local jobs"],
+      limitations: ["Scene Motion renders through the Tile Explainer HyperFrames adapter. Cinematic Assembly uses the approved MotionGraphics renderer and the Scene Motion delivery handoff.", "Runtime installation and assistant configuration changes are separate operations.", "Linux runtime parity and other engines require separate integration evidence."]
     };
   }
   async planProject(input2) {
@@ -21498,6 +21860,10 @@ var SceneMotionWorkspace = class {
     const workflow = workflowId ? await this.describeWorkflow(workflowId) : void 0;
     let styleId = data.style;
     let styleOrigin = "explicit";
+    if (!styleId && workflow?.preferDefaultStyle && workflow.defaultStyle) {
+      styleId = workflow.defaultStyle;
+      styleOrigin = "workflow";
+    }
     if (!styleId && channel) {
       const channelStyle = channel.profile.style;
       if (!workflow || !workflow.styles.length || workflow.styles.includes(channelStyle) || channel.profile.workflows?.includes(workflow.id)) {
@@ -21549,7 +21915,9 @@ var SceneMotionWorkspace = class {
       [width, height] = brandSize;
       dimensionsSource = "brand/default.json#formats";
     }
-    const profileFormats = channel ? { formats: channel.profile.formats, source: channel.source === "user" ? `channel:${channel.id}` : channel.path } : privateStyles.has(detail.id) ? await this.privateStyleFormats(detail.id) : void 0;
+    const privateStyles = await this.privateChannelStyles();
+    const privateChannel = privateStyles.get(detail.id);
+    const profileFormats = channel ? { formats: channel.profile.formats, source: channel.source === "user" ? `channel:${channel.id}` : channel.path } : privateChannel ? await this.privateStyleFormats(detail.id, privateChannel) : void 0;
     if (profileFormats) {
       const key = channelFormatKey(format2);
       const selectedProfile = key ? profileFormats.formats[key] : void 0;
@@ -21561,8 +21929,16 @@ var SceneMotionWorkspace = class {
         dimensionsSource = `${profileFormats.source}#formats.${key}`;
       } else selectionWarnings.push("Channel profiles define long (16:9) and short (9:16) formats only; this format uses shared defaults.");
     }
+    if (workflow?.delivery?.export) {
+      [exportWidth, exportHeight] = workflow.delivery.export;
+      const designSource = dimensionsSource.replace("; export contract pending", "");
+      dimensionsSource = `${designSource} + ${workflow.sourcePath}#workflows.${workflow.id}.delivery.export`;
+    }
+    const noDefaultNarration = workflow?.delivery?.voiceover === "none";
+    const tileRuntime = detail.id === "tile-explainer" && detail.selectedEngine === "hyperframes";
+    const assemblyHandoff = detail.id === "cinematic-assembly" && detail.selectedEngine === "remotion" && workflow?.id === "cinematic-assembly-short" && format2 === "9:16";
     const channelWarnings = [];
-    const workflowResources = channel?.voiceSample ? await scriptWorkflow(detail.id, (relative) => existsInside(this.sourceWorkspace, relative), channel.voiceSample.path) : detail.workflow;
+    const workflowResources = channel?.voiceSample ? await scriptWorkflow(detail.id, (relative) => existsInside(this.sourceWorkspace, relative), channel.voiceSample.path, new Set(privateStyles.keys())) : detail.workflow;
     if (channel) channelWarnings.push(...channel.warnings.filter((warning) => !warning.startsWith("Default style")));
     const warnings = [...detail.warnings, ...selectionWarnings, ...channelWarnings];
     if (!fps) warnings.push("Confirm fps from the selected channel or project contract; no recognised shared fps token was found.");
@@ -21598,7 +21974,16 @@ var SceneMotionWorkspace = class {
       localOnly: true,
       ...channel || workflow ? { selection: { style: styleOrigin, format: formatOrigin } } : {},
       ...planChannel ? { channel: planChannel } : {},
-      ...workflow ? { namedWorkflow: { id: workflow.id, title: workflow.title, summary: workflow.summary, source: workflow.sourcePath, skills: workflow.skills, steps: workflow.steps } } : {},
+      ...workflow ? { namedWorkflow: {
+        id: workflow.id,
+        title: workflow.title,
+        summary: workflow.summary,
+        source: workflow.sourcePath,
+        skills: workflow.skills,
+        steps: workflow.steps,
+        ...workflow.preferDefaultStyle !== void 0 ? { preferDefaultStyle: workflow.preferDefaultStyle } : {},
+        ...workflow.delivery ? { delivery: workflow.delivery } : {}
+      } } : {},
       skills: detail.skills,
       workflow: workflowResources,
       ending: endingPolicy(format2),
@@ -21606,29 +21991,29 @@ var SceneMotionWorkspace = class {
       licence: detail.licence,
       warnings,
       gates: [
-        { id: "script-shotlist", status: "pending", requirement: "For narration/dialogue, complete Humanizer and final-wording fact checks in docs/script-review.md, then obtain user review of the script and visual shotlist before scene production." },
-        { id: "audio", status: "pending", requirement: "User reviews actual locally generated audio and its timing before animation." },
+        { id: "script-shotlist", status: "pending", requirement: noDefaultNarration ? "Obtain user review of the visual shotlist, displayed copy and timed Foley plan before scene production. If narration is selected, complete Humanizer and final-wording fact checks before review." : "For narration/dialogue, complete Humanizer and final-wording fact checks in docs/script-review.md, then obtain user review of the script and visual shotlist before scene production." },
+        { id: "audio", status: "pending", requirement: noDefaultNarration ? "User reviews the actual local mix, Foley onset timing and picture/audio alignment." : "User reviews actual locally generated audio and its timing before animation." },
         { id: "visual-delivery", status: "pending", requirement: "Review stills, moving bounds, phone proofs for portrait, and exported output before delivery." }
       ],
       steps: [
         { id: "brief", state: "available", instruction: "Complete docs/brief.md; read the source rules and resolved style bundle." },
-        { id: "research-script", state: "available", instruction: "Research the topic and write the script and docs/shotlist.md with source links." },
+        { id: "research-script", state: "available", instruction: noDefaultNarration ? "Research the topic and plan the visual beats, displayed copy and timed Foley in docs/shotlist.md with source links." : "Research the topic and write the script and docs/shotlist.md with source links." },
         { id: "humanize-script", state: "available", instruction: "For narration/dialogue, load the live humanizer skill in file mode and the channel voice sample when present. Follow the house script-humanize guide; preserve tags, claims, anchors and character voice. Record tells, changed IDs and sections reviewed in docs/script-review.md." },
         { id: "fact-check-final-wording", state: "available", instruction: "Fact-check the final humanized wording and calculations, recording sources and unresolved claims in docs/script-review.md before approval or voice. Repeat affected checks and re-voice after wording changes." },
-        { id: "script-review", state: "requires-review", instruction: "Obtain script and shotlist approval through the conversation; this plan records no approval." },
-        { id: "runtime-scaffold", state: detail.id === "tile-explainer" && detail.selectedEngine === "hyperframes" ? "available" : "requires-adapter", instruction: detail.id === "tile-explainer" && detail.selectedEngine === "hyperframes" ? "Probe installed prerequisites, then scaffold this plan through the tile-explainer adapter." : "This style needs a reviewed execution adapter." },
-        { id: "audio-build-render", state: "requires-review", instruction: "For the tile adapter, review script/shotlist, generate and review local audio (or explicitly choose silent timing), then build/check/snapshot/render through tracked jobs. Other styles require an adapter." }
+        { id: "script-review", state: "requires-review", instruction: noDefaultNarration ? "Obtain approval of the visual shotlist, displayed copy and Foley plan, plus the script if narration is selected. This plan records no approval." : "Obtain script and shotlist approval through the conversation; this plan records no approval." },
+        { id: "runtime-scaffold", state: tileRuntime || assemblyHandoff ? "available" : "requires-adapter", instruction: tileRuntime ? "Probe installed prerequisites, then scaffold this plan through the tile-explainer adapter." : assemblyHandoff ? "Scaffold the managed assembly handoff. Author and render the assembly through the approved MotionGraphics workflow, then use Scene Motion to verify and package its reviewed outputs." : "This style needs a reviewed execution adapter." },
+        { id: "audio-build-render", state: "requires-review", instruction: assemblyHandoff ? "Review the complete preview with timed Foley. Use the approved MotionGraphics export and release record for verification and packaging." : "For the tile adapter, review script/shotlist, generate and review local audio (or explicitly choose silent timing), then build/check/snapshot/render through tracked jobs. Other styles require an adapter." }
       ],
       sourceInstructions: { scaffold: detail.scaffold, setup: detail.setup, executable: false }
     };
     return { ...plan, fingerprint: hash3(JSON.stringify(plan)) };
   }
-  // Private channel styles read their source profile; the legacy skill-asset
-  // location remains for source workspaces that predate channels/<id>/.
-  async privateStyleFormats(id3) {
+  // Private channel styles read the source profile that names them; the legacy
+  // skill-asset location remains for source workspaces that predate channels/<id>/.
+  async privateStyleFormats(id3, channelId) {
     const size2 = external_exports.tuple([external_exports.number().int().min(64).max(16384), external_exports.number().int().min(64).max(16384)]);
     const format2 = external_exports.object({ design: size2, export: size2, fps: external_exports.number().int().min(1).max(240) }).passthrough();
-    for (const profilePath of [`channels/${id3}/channel.json`, `.github/skills/${id3}/assets/channel.json`]) {
+    for (const profilePath of [`channels/${channelId}/channel.json`, `.github/skills/${id3}/assets/channel.json`]) {
       if (!await existsInside(this.sourceWorkspace, profilePath)) continue;
       const profile = external_exports.object({ formats: external_exports.object({ long: format2.optional(), short: format2.optional() }).passthrough() }).passthrough().parse(await readJson2(await existingInside(this.sourceWorkspace, profilePath)));
       return { formats: profile.formats, source: profilePath };
@@ -21724,19 +22109,19 @@ This folder starts with a pending checklist. Use the source skills and any requi
   }
   async writeProject(name, documents) {
     await ensureOutputRoot(this.projectsRoot, this.sourceWorkspace);
-    const destination = import_node_path4.default.join(this.projectsRoot, name);
+    const destination = import_node_path5.default.join(this.projectsRoot, name);
     try {
-      await (0, import_promises5.mkdir)(destination);
+      await (0, import_promises6.mkdir)(destination);
     } catch (error62) {
       if (error62.code === "EEXIST") fail4("PROJECT_EXISTS", `Project '${name}' already exists. Choose a new name; existing work is never overwritten.`);
       throw error62;
     }
     await assertOutputDirectory(destination, this.sourceWorkspace);
-    await (0, import_promises5.mkdir)(import_node_path4.default.join(destination, "docs"));
+    await (0, import_promises6.mkdir)(import_node_path5.default.join(destination, "docs"));
     for (const [relative, content] of Object.entries(documents)) {
-      const target = import_node_path4.default.join(destination, relative);
-      await assertOutputDirectory(import_node_path4.default.dirname(target), this.sourceWorkspace);
-      await (0, import_promises5.writeFile)(target, content, { flag: "wx", encoding: "utf8" });
+      const target = import_node_path5.default.join(destination, relative);
+      await assertOutputDirectory(import_node_path5.default.dirname(target), this.sourceWorkspace);
+      await (0, import_promises6.writeFile)(target, content, { flag: "wx", encoding: "utf8" });
     }
     return { projectPath: destination, files: Object.keys(documents) };
   }
@@ -21745,6 +22130,9 @@ This folder starts with a pending checklist. Use the source skills and any requi
     const field = (value) => value.replaceAll("|", "\\|").replaceAll("\n", " ");
     const briefTemplate = await readInside(this.sourceWorkspace, ".github/skills/video-launcher/templates/brief.md");
     const shotlist = await readInside(this.sourceWorkspace, ".github/skills/video-launcher/templates/shotlist.md");
+    const delivery = plan.namedWorkflow?.delivery;
+    const voiceover = delivery?.voiceover === "none" ? "None by default. Use timed Foley. Add narration only when selected in the approved brief." : "";
+    const runtimeScaffold = plan.steps.find((step) => step.id === "runtime-scaffold")?.instruction ?? "";
     const { productionQuality, renderQuality, ...scriptResources } = plan.workflow.resources;
     const qualitySection = productionQuality?.exists ? `## Production quality
 
@@ -21778,10 +22166,11 @@ ${plan.channel ? `| Channel | ${field(plan.channel.name)} (${plan.channel.id}) |
 | Export dimensions | ${plan.exportWidth ? `${plan.exportWidth} \xD7 ${plan.exportHeight}` : "Confirm in project contract"} |
 | Dimension defaults | ${field(plan.dimensionsSource)} |
 | FPS | ${plan.fps ?? "Confirm in project contract"} |
-| Source workspace | ${field(this.sourceWorkspace)} |
-| Stage | Planning; script and audio review pending |
+${voiceover ? `| Voiceover | ${voiceover} |
+` : ""}| Source workspace | ${field(this.sourceWorkspace)} |
+| Stage | Planning, shotlist and audio review pending |
 
-The authoritative blank brief follows. Complete it using the context above. The selected channel or explicit project contract can override inherited defaults.
+The authoritative blank brief follows. Complete it using the context above and document approved changes to the project contract.
 
 `;
     const line = (value) => value.replaceAll("\r", "").replaceAll("\n", " ");
@@ -21798,7 +22187,7 @@ The authoritative blank brief follows. Complete it using the context above. The 
           voice.speed !== void 0 && `speed ${voice.speed}`,
           voice.pause !== void 0 && `pause ${voice.pause}s`
         ];
-        notes.push(`- Voice: ${line(details.filter(Boolean).join(", "))}`);
+        notes.push(`- ${voiceover ? "Voice option when narration is selected" : "Voice"}: ${line(details.filter(Boolean).join(", "))}`);
       }
       if (identity?.name) notes.push(`- Identity: ${line(identity.name)}`);
       if (identity?.logo) notes.push(`- Logo path: ${line(identity.logo)}`);
@@ -21822,7 +22211,11 @@ Keep channel identity in this profile.
 
 ${line(plan.namedWorkflow.summary)} Source: \`${plan.namedWorkflow.source}\`.
 
-These steps are instructions, not commands. The review gates below still apply and no step approves one.
+${delivery?.export ? `Workflow export: ${delivery.export[0]} \xD7 ${delivery.export[1]}.
+
+` : ""}${voiceover ? `Voiceover: ${voiceover}
+
+` : ""}Review gates apply to all of the workflow steps. Treat steps as instructions for the production team.
 
 ${plan.namedWorkflow.steps.map((step, index) => `${index + 1}. ${step.id}: ${line(step.instruction)}`).join("\n")}
 
@@ -21881,30 +22274,30 @@ No source assets or third-party implementations were copied into this plan. Reco
 `,
       "AGENTS.md": `# ${plan.name}
 
-This is a Scene Motion planning project. Read scene-motion.plan.json and docs/production-recipe.md, then complete docs/brief.md and docs/shotlist.md. Source workspace: ${this.sourceWorkspace}. Read its always-on rules and resolved style skills before video work.${plan.channel ? ` Channel profile: ${plan.channel.id}; keep its identity in the project, not in shared defaults.` : ""}${plan.namedWorkflow ? ` Named workflow: ${plan.namedWorkflow.id}; follow its steps in docs/production-recipe.md as instructions only.` : ""}
+This is a Scene Motion planning project. Read scene-motion.plan.json and docs/production-recipe.md, then complete docs/brief.md and docs/shotlist.md. Source workspace: ${this.sourceWorkspace}. Read its always-on rules and resolved style skills before video work.${plan.channel ? ` Channel profile: ${plan.channel.id}; keep its identity in the project, not in shared defaults.` : ""}${plan.namedWorkflow ? ` Named workflow: ${plan.namedWorkflow.id}; follow its steps in docs/production-recipe.md as instructions only.` : ""}${voiceover ? ` ${voiceover}` : ""}
 
-For narrated/dialogue work, follow the live Humanizer house guide, then fact-check the final wording and record both passes in docs/script-review.md before the existing script/shotlist approval and voice. Preserve line IDs/order, source claims/caveats, anchors and character voice. Later wording changes require the affected checks again and re-voicing. For a Short use a payoff/loop with no CTA end card or sign-off; long form keeps its channel outro. Scripts, shots and actual audio require the existing user review gates. All voices and images are generated locally or on user-owned render nodes. For tile-explainer on HyperFrames, use the separately invoked production runtime adapter after probing installed prerequisites. Other styles currently have planning support. Approvals bind exact file digests; a plan records no approval. Never evaluate scaffold/setup prose as commands.
+For narrated/dialogue work, follow the live Humanizer house guide, then fact-check the final wording and record both passes in docs/script-review.md before the existing script/shotlist approval and voice. Preserve line IDs/order, source claims/caveats, anchors and character voice. Later wording changes require the affected checks again and re-voicing. For a Short use a payoff/loop with no CTA end card or sign-off; long form keeps its channel outro. Scripts, shots and actual audio require the existing user review gates. All voices and images are generated locally or on user-owned render nodes. ${runtimeScaffold} Approvals bind exact file digests. Never evaluate scaffold/setup prose as commands.
 `
     };
   }
 };
 async function assertOutputDirectory(directory, source) {
-  const canonical = await (0, import_promises5.realpath)(directory);
+  const canonical = await (0, import_promises6.realpath)(directory);
   if (inside3(source, canonical)) fail4("UNSAFE_OUTPUT", "Output resolves into the authoritative source workspace.");
-  const absolute = import_node_path4.default.resolve(directory);
-  let current = import_node_path4.default.parse(absolute).root;
-  for (const segment of absolute.slice(current.length).split(import_node_path4.default.sep).filter(Boolean)) {
-    current = import_node_path4.default.join(current, segment);
-    if ((await (0, import_promises5.lstat)(current)).isSymbolicLink()) fail4("UNSAFE_OUTPUT", `Output ancestor is a symbolic link or junction: ${current}`);
+  const absolute = import_node_path5.default.resolve(directory);
+  let current = import_node_path5.default.parse(absolute).root;
+  for (const segment of absolute.slice(current.length).split(import_node_path5.default.sep).filter(Boolean)) {
+    current = import_node_path5.default.join(current, segment);
+    if ((await (0, import_promises6.lstat)(current)).isSymbolicLink()) fail4("UNSAFE_OUTPUT", `Output ancestor is a symbolic link or junction: ${current}`);
   }
 }
 async function ensureOutputRoot(root, source) {
-  const absolute = import_node_path4.default.resolve(root);
-  let current = import_node_path4.default.parse(absolute).root;
-  for (const segment of absolute.slice(current.length).split(import_node_path4.default.sep).filter(Boolean)) {
-    current = import_node_path4.default.join(current, segment);
+  const absolute = import_node_path5.default.resolve(root);
+  let current = import_node_path5.default.parse(absolute).root;
+  for (const segment of absolute.slice(current.length).split(import_node_path5.default.sep).filter(Boolean)) {
+    current = import_node_path5.default.join(current, segment);
     try {
-      await (0, import_promises5.mkdir)(current);
+      await (0, import_promises6.mkdir)(current);
     } catch (error62) {
       if (error62.code !== "EEXIST") throw error62;
     }
@@ -21913,19 +22306,25 @@ async function ensureOutputRoot(root, source) {
 }
 
 // packages/core/src/audio-mix.ts
-function buildAudioMix(clips, timelineSeconds) {
+function buildAudioMix(clips, timelineSeconds, effects = []) {
   const sampleRate = 48e3;
   if (!Number.isFinite(timelineSeconds) || timelineSeconds <= 0 || timelineSeconds > 86400) throw new Error("Audio timeline must be a finite duration from 0 to 86400 seconds.");
   if (!Array.isArray(clips) || clips.length < 1 || clips.length > 100) throw new Error("Audio mix requires 1\u2013100 timed clips.");
+  if (!Array.isArray(effects) || effects.length > 43 || effects.some((effect) => !effect || !Number.isFinite(effect.gain) || effect.gain < 0 || effect.gain > 1)) {
+    throw new Error("Audio mix accepts at most 43 timed effects with gains from 0 to 1.");
+  }
   const expectedSamples = Math.round(timelineSeconds * sampleRate);
   if (expectedSamples < 1) throw new Error("Audio timeline must contain at least one output sample.");
-  const filters = clips.map((clip, index) => {
+  const inputs = [...clips, ...effects];
+  const filters = inputs.map((clip, index) => {
     if (!clip || !Number.isFinite(clip.start) || clip.start < 0 || clip.start >= timelineSeconds) throw new Error("Audio clip starts must be finite, non-negative and inside the timeline.");
     const delaySamples = Math.round(clip.start * sampleRate);
     if (delaySamples >= expectedSamples) throw new Error("Audio clip starts must precede the final output sample.");
-    return `[${index}:a]aresample=${sampleRate},asetpts=N/SR/TB,adelay=${delaySamples}S:all=1[a${index}]`;
+    const effect = effects[index - clips.length];
+    const volume = effect ? `volume=${effect.gain.toFixed(6)},` : "";
+    return `[${index}:a]aresample=${sampleRate},asetpts=N/SR/TB,${volume}adelay=${delaySamples}S:all=1[a${index}]`;
   });
-  filters.push(`${clips.map((_, index) => `[a${index}]`).join("")}amix=inputs=${clips.length}:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=7,aresample=${sampleRate},apad=whole_len=${expectedSamples},atrim=end_sample=${expectedSamples},asetpts=N/SR/TB[mix]`);
+  filters.push(`${inputs.map((_, index) => `[a${index}]`).join("")}amix=inputs=${inputs.length}:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=7,aresample=${sampleRate},apad=whole_len=${expectedSamples},atrim=end_sample=${expectedSamples},asetpts=N/SR/TB[mix]`);
   return { filterGraph: filters.join(";"), expectedSamples, sampleRate };
 }
 
@@ -21936,39 +22335,64 @@ var KIT = ".github/skills/explainer-kit/kit";
 var steps2 = ["voiceover", "build", "check", "snapshot", "render", "verify"];
 var Gate = external_exports.enum(["script-shotlist", "audio", "visual-delivery"]);
 var Manifest = external_exports.object({ schemaVersion: external_exports.literal(1), adapter: external_exports.literal(ADAPTER), adapterVersion: external_exports.literal(1), project: external_exports.string(), sourceWorkspace: external_exports.string(), planFingerprint: external_exports.string(), audioMode: external_exports.enum(["silent", "voiceover"]), materialized: external_exports.array(external_exports.object({ path: external_exports.string(), sha256: external_exports.string(), source: external_exports.string() })), sourcePins: external_exports.array(external_exports.object({ path: external_exports.string(), sha256: external_exports.string() })), createdAt: external_exports.string() }).strict();
+var ProductionManifest = external_exports.discriminatedUnion("adapter", [Manifest, assemblyManifestSchema]);
 var Scene = external_exports.object({ id: external_exports.string().regex(/^[a-z][a-z0-9-]{0,40}$/), tint: external_exports.string().regex(/^#[0-9a-f]{6}$/i), glyphs: external_exports.array(external_exports.enum(["chart", "clock", "bulb", "check", "cross", "gear", "stack", "arrow"])).max(3).optional(), title: external_exports.string().max(200).optional(), num: external_exports.string().max(4).optional(), exit: external_exports.boolean().optional() }).strict();
 var Voice = external_exports.object({ name: external_exports.string().max(64).regex(/^[a-z]{2}_[a-z0-9_]+$/), lang: external_exports.enum(["a", "b", "h"]), speed: external_exports.number().min(0.5).max(1.5), pause: external_exports.number().min(0).max(5).optional() }).strict();
+var ClipId = external_exports.string().max(64).regex(/^s[1-9][0-9]?[a-z0-9-]*$/);
+var maxExplicitCues = 32;
+var Cue = external_exports.object({
+  shot: ClipId,
+  word: external_exports.string().min(1).max(80).refine((word) => !/[\x00-\x20<>\u2028\u2029]/.test(word)).nullable().optional(),
+  nth: external_exports.number().int().min(0).max(100).optional(),
+  sound: external_exports.string().regex(/^[a-z][a-z0-9_-]{0,39}$/),
+  delay: external_exports.number().min(-5).max(5).optional(),
+  gain: external_exports.number().min(0).max(1).optional()
+}).strict().refine((cue) => cue.nth === void 0 || cue.nth === 0 || !!cue.word, "An occurrence number requires a cue word.");
+var ResolvedCues = external_exports.array(external_exports.object({
+  file: external_exports.string().regex(/^sfx\/[a-z][a-z0-9_-]{0,39}\.wav$/),
+  time: external_exports.number().min(0),
+  gain: external_exports.number().min(0).max(1)
+}).strict()).max(maxExplicitCues + 11);
+var ownedSounds = /* @__PURE__ */ new Set(["whoosh", "riser", "impact", "pop", "tick", "click", "shimmer", "sub_drop"]);
+var sfxTool = "audio/sfx.py";
 var Config = external_exports.object({
   title: external_exports.string().min(1).max(300),
   subtitle: external_exports.string().max(300),
   outro: external_exports.string().max(300),
   voice: Voice,
   format: external_exports.object({ width: external_exports.number().int().min(320).max(3840), height: external_exports.number().int().min(180).max(3840), fps: external_exports.number().int().min(1).max(60) }).strict(),
-  pacing: external_exports.object({ leadIn: external_exports.number().min(0).max(5), lineGap: external_exports.number().min(0).max(5), chapterGap: external_exports.number().min(0).max(5), tail: external_exports.number().min(0).max(5) }).strict(),
+  pacing: external_exports.object({
+    leadIn: external_exports.number().min(0).max(5),
+    lineGap: external_exports.number().min(0).max(5),
+    chapterGap: external_exports.number().min(0).max(5),
+    tail: external_exports.number().min(0).max(5),
+    gapAfter: external_exports.record(ClipId, external_exports.number().min(0).max(60)).refine((gaps) => Object.keys(gaps).length <= 99).optional()
+  }).strict(),
   music: external_exports.object({ bpm: external_exports.number(), key: external_exports.string(), gain: external_exports.literal(0) }).strict(),
   scenes: external_exports.array(Scene).min(1).max(12),
-  cues: external_exports.array(external_exports.never()),
+  automaticSfx: external_exports.boolean().optional(),
+  cues: external_exports.array(Cue).max(maxExplicitCues),
   gsap: external_exports.literal("assets/vendor/gsap.min.js"),
   styles: external_exports.tuple([external_exports.literal("assets/fonts.css")])
 }).strict();
 var Timings = external_exports.object({ schemaVersion: external_exports.literal(1), clips: external_exports.array(external_exports.object({ id: external_exports.string().regex(/^s[1-9][0-9]?[a-z0-9-]*$/), duration: external_exports.number().min(0.2).max(60) }).strict()).min(1).max(100) }).strict();
 async function regular(file2) {
   try {
-    return (await (0, import_promises6.stat)(file2)).isFile();
+    return (await (0, import_promises7.stat)(file2)).isFile();
   } catch {
     return false;
   }
 }
 async function executable(name, preferred) {
   if (preferred) {
-    const resolved = await (0, import_promises6.realpath)(preferred);
-    if (!(await (0, import_promises6.stat)(resolved)).isFile()) throw new Error(`Not a file: ${preferred}`);
+    const resolved = await (0, import_promises7.realpath)(preferred);
+    if (!(await (0, import_promises7.stat)(resolved)).isFile()) throw new Error(`Not a file: ${preferred}`);
     return resolved;
   }
   const suffixes = process.platform === "win32" ? [".exe", ""] : [""];
-  for (const directory of (process.env.PATH ?? "").split(import_node_path5.default.delimiter).filter(Boolean)) for (const suffix of suffixes) {
-    const candidate = import_node_path5.default.join(directory, name + suffix);
-    if (await regular(candidate)) return (0, import_promises6.realpath)(candidate);
+  for (const directory of (process.env.PATH ?? "").split(import_node_path6.default.delimiter).filter(Boolean)) for (const suffix of suffixes) {
+    const candidate = import_node_path6.default.join(directory, name + suffix);
+    if (await regular(candidate)) return (0, import_promises7.realpath)(candidate);
   }
   throw new Error(`${name} is unavailable. Install it or configure runtime.${name}.`);
 }
@@ -21976,16 +22400,16 @@ async function findPackage(configured) {
   const candidates = [];
   if (configured) candidates.push(configured);
   else {
-    const cache = import_node_path5.default.join(process.env.LOCALAPPDATA ?? import_node_path5.default.join((0, import_node_os2.homedir)(), ".cache"), process.platform === "win32" ? "npm-cache" : "npm", "_npx");
-    const caches = [cache, import_node_path5.default.join((0, import_node_os2.homedir)(), ".npm", "_npx")];
+    const cache = import_node_path6.default.join(process.env.LOCALAPPDATA ?? import_node_path6.default.join((0, import_node_os2.homedir)(), ".cache"), process.platform === "win32" ? "npm-cache" : "npm", "_npx");
+    const caches = [cache, import_node_path6.default.join((0, import_node_os2.homedir)(), ".npm", "_npx")];
     for (const location of caches) try {
-      for (const item of (await (0, import_promises6.readdir)(location)).sort()) candidates.push(import_node_path5.default.join(location, item, "node_modules", "hyperframes"));
+      for (const item of (await (0, import_promises7.readdir)(location)).sort()) candidates.push(import_node_path6.default.join(location, item, "node_modules", "hyperframes"));
     } catch {
     }
   }
   for (const candidate of candidates) try {
-    const root = await (0, import_promises6.realpath)(candidate);
-    const pkg = await jsonFile(import_node_path5.default.join(root, "package.json"));
+    const root = await (0, import_promises7.realpath)(candidate);
+    const pkg = await jsonFile(import_node_path6.default.join(root, "package.json"));
     if (pkg.name === "hyperframes" && pkg.version === HF_VERSION) return root;
   } catch {
   }
@@ -21993,17 +22417,17 @@ async function findPackage(configured) {
 }
 async function findBrowser(configured) {
   if (configured) {
-    const candidate = await (0, import_promises6.realpath)(configured);
+    const candidate = await (0, import_promises7.realpath)(configured);
     if (await regular(candidate)) return candidate;
     throw new Error("Configured browser does not exist.");
   }
-  const base = import_node_path5.default.join((0, import_node_os2.homedir)(), ".cache", "hyperframes", "chrome", "chrome-headless-shell");
+  const base = import_node_path6.default.join((0, import_node_os2.homedir)(), ".cache", "hyperframes", "chrome", "chrome-headless-shell");
   try {
-    for (const build of (await (0, import_promises6.readdir)(base)).sort().reverse()) {
-      const directory = import_node_path5.default.join(base, build);
-      for (const arch of await (0, import_promises6.readdir)(directory)) {
-        const candidate = import_node_path5.default.join(directory, arch, process.platform === "win32" ? "chrome-headless-shell.exe" : "chrome-headless-shell");
-        if (await regular(candidate)) return (0, import_promises6.realpath)(candidate);
+    for (const build of (await (0, import_promises7.readdir)(base)).sort().reverse()) {
+      const directory = import_node_path6.default.join(base, build);
+      for (const arch of await (0, import_promises7.readdir)(directory)) {
+        const candidate = import_node_path6.default.join(directory, arch, process.platform === "win32" ? "chrome-headless-shell.exe" : "chrome-headless-shell");
+        if (await regular(candidate)) return (0, import_promises7.realpath)(candidate);
       }
     }
   } catch {
@@ -22014,11 +22438,11 @@ async function resolve(workspace) {
   const options = workspace.runtimeOptions;
   const hyperframesPackage = await findPackage(options.hyperframesPackage ?? process.env.SCENE_MOTION_HYPERFRAMES);
   const hyperframesEntry = await confined(hyperframesPackage, "bin/hyperframes.mjs");
-  const fontName = (await (0, import_promises6.readdir)(import_node_path5.default.join(hyperframesPackage, "dist"))).find((name) => /^fontData\.generated-.*\.js$/.test(name));
+  const fontName = (await (0, import_promises7.readdir)(import_node_path6.default.join(hyperframesPackage, "dist"))).find((name) => /^fontData\.generated-.*\.js$/.test(name));
   if (!fontName) throw new Error("Installed HyperFrames lacks its embedded font data.");
   const fontModule = await confined(hyperframesPackage, `dist/${fontName}`);
   const gsap = await confined(hyperframesPackage, "dist/vendor/npm/gsap@3.15.0/dist/gsap.min.js");
-  const pythonDefault = import_node_path5.default.join(workspace.sourceWorkspace, "audio", ".venv", process.platform === "win32" ? "Scripts/python.exe" : "bin/python");
+  const pythonDefault = import_node_path6.default.join(workspace.sourceWorkspace, "audio", ".venv", process.platform === "win32" ? "Scripts/python.exe" : "bin/python");
   return {
     hyperframesPackage,
     hyperframesEntry,
@@ -22039,19 +22463,57 @@ async function optionalFile(root, relative) {
 }
 async function projectRoot(workspace, project) {
   validateId(project, "project");
-  const root = await (0, import_promises6.realpath)(workspace.projectsRoot);
+  const root = await (0, import_promises7.realpath)(workspace.projectsRoot);
   await noLinks(root);
   const target = await confined(root, project);
   if (isWithin(workspace.sourceWorkspace, target)) throw new Error("Runtime projects must be outside MotionGraphics.");
   return target;
 }
+var ProjectSummary = external_exports.object({
+  schemaVersion: external_exports.literal(1),
+  name: external_exports.string(),
+  topic: external_exports.string().optional(),
+  stage: external_exports.enum(["planned", "workflow-task"]).optional(),
+  style: external_exports.object({ id: external_exports.string() }).optional(),
+  engine: external_exports.string().optional(),
+  format: external_exports.union([external_exports.string(), external_exports.object({ aspect: external_exports.string() })]).optional(),
+  namedWorkflow: external_exports.object({ id: external_exports.string() }).optional(),
+  workflow: external_exports.object({ id: external_exports.string().optional() }).optional()
+});
 async function planAt(root) {
   const plan = await jsonFile(await confined(root, "scene-motion.plan.json"));
-  if (plan.schemaVersion !== 1 || plan.style?.id !== "tile-explainer" || plan.engine !== "hyperframes") throw new Error("This adapter supports tile-explainer on HyperFrames only.");
+  if (plan?.schemaVersion !== 1 || plan.style?.id !== "tile-explainer" || plan.engine !== "hyperframes") throw new Error("This adapter supports tile-explainer on HyperFrames only.");
+  if (typeof plan.format !== "string" || typeof plan.style.card !== "string" || typeof plan.style.sha256 !== "string" || !Array.isArray(plan.skills)) {
+    throw new Error("This project has incomplete planning metadata. Create a project with the current Studio or Scene Motion planner and carry over its authoring documents.");
+  }
   return plan;
+}
+function requireKokoroChannel(plan) {
+  const voice = plan.channel?.voice;
+  for (const provider of [voice?.source, voice?.engine]) {
+    if (provider != null && (typeof provider !== "string" || provider.toLowerCase() !== "kokoro")) {
+      throw new Error("Managed voiceover supports local Kokoro. Follow the selected channel\u2019s narration workflow for its configured provider, or scaffold in silent mode.");
+    }
+  }
 }
 async function manifestAt(root) {
   return Manifest.parse(await jsonFile(await confined(root, ".scene-motion/project.json")));
+}
+async function productionManifestAt(root) {
+  return ProductionManifest.parse(await jsonFile(await confined(root, ".scene-motion/project.json")));
+}
+async function assemblyPython(workspace) {
+  const installedPython = import_node_path6.default.join(workspace.sourceWorkspace, "audio/.venv", process.platform === "win32" ? "Scripts/python.exe" : "bin/python");
+  return executable("python", workspace.runtimeOptions.python ?? (await regular(installedPython) ? installedPython : void 0));
+}
+async function assemblyTools(workspace) {
+  const options = workspace.runtimeOptions;
+  const [ffmpeg, ffprobe, python] = await Promise.all([
+    executable("ffmpeg", options.ffmpeg),
+    executable("ffprobe", options.ffprobe),
+    assemblyPython(workspace)
+  ]);
+  return { ffmpeg, ffprobe, python };
 }
 async function configAt(root) {
   const config2 = Config.parse(await jsonFile(await confined(root, "explainer.json")));
@@ -22070,10 +22532,17 @@ function scriptLines(script) {
   if (!lines.length || lines.length > 100 || new Set(lines.map((line) => line.id)).size !== lines.length) throw new Error("Provide 1\u2013100 uniquely identified script lines.");
   return lines;
 }
+async function resolvedEffects(root, config2) {
+  if (config2.automaticSfx !== true && !config2.cues.length) return [];
+  const cues = ResolvedCues.parse(await jsonFile(await confined(root, "assets/cues.json")));
+  const automatic = config2.automaticSfx === false ? 0 : config2.scenes.length - 1;
+  if (cues.length !== config2.cues.length + automatic) throw new Error("The kit did not resolve every requested sound cue. Check shot IDs and word anchors in explainer.json.");
+  return cues;
+}
 async function filesUnder(root, relative) {
   const output2 = [];
   try {
-    await noLinks(import_node_path5.default.join(root, relativeFile(relative)));
+    await noLinks(import_node_path6.default.join(root, relativeFile(relative)));
   } catch (error62) {
     if (error62.code === "ENOENT") return [];
     throw error62;
@@ -22081,7 +22550,7 @@ async function filesUnder(root, relative) {
   async function walk(directory) {
     let entries;
     try {
-      entries = await (0, import_promises6.readdir)(import_node_path5.default.join(root, directory), { withFileTypes: true });
+      entries = await (0, import_promises7.readdir)(import_node_path6.default.join(root, directory), { withFileTypes: true });
     } catch (error62) {
       if (error62.code === "ENOENT") return;
       throw error62;
@@ -22089,7 +22558,7 @@ async function filesUnder(root, relative) {
     for (const item of entries) {
       const name = `${directory}/${item.name}`;
       if (item.isSymbolicLink()) throw new Error("Links are not supported in runtime assets.");
-      const details = await (0, import_promises6.lstat)(import_node_path5.default.join(root, name));
+      const details = await (0, import_promises7.lstat)(import_node_path6.default.join(root, name));
       if (details.isFile() && details.nlink > 1) throw new Error("Hard links are not supported in runtime assets.");
       if (item.isDirectory()) await walk(name);
       else if (item.isFile()) output2.push(name);
@@ -22100,17 +22569,23 @@ async function filesUnder(root, relative) {
   return output2.sort();
 }
 async function reviewAt(root, gate) {
-  const manifest = await manifestAt(root);
+  const manifest = await productionManifestAt(root);
+  if (manifest.adapter === ASSEMBLY_ADAPTER) return assemblyReview(root, manifest, gate);
   const config2 = await configAt(root);
   const files = ["docs/brief.md", "docs/script.txt", "docs/shotlist.md", "explainer.json", "scene-motion.plan.json"];
   if (manifest.audioMode === "silent") files.push("scene-motion.timeline.json");
   else {
-    if (!await regular(import_node_path5.default.join(root, SCRIPT_REVIEW_PATH))) throw new Error(`SCRIPT_REVIEW_REQUIRED: Complete ${SCRIPT_REVIEW_PATH} with the Humanizer pass and fact-check of the final wording before script approval and voiceover.`);
+    if (!await regular(import_node_path6.default.join(root, SCRIPT_REVIEW_PATH))) throw new Error(`SCRIPT_REVIEW_REQUIRED: Complete ${SCRIPT_REVIEW_PATH} with the Humanizer pass and fact-check of the final wording before script approval and voiceover.`);
     files.push(SCRIPT_REVIEW_PATH);
   }
   const scriptReview = await fingerprintReview(root, "script-shotlist", files, { adapter: ADAPTER, version: 1, audioMode: manifest.audioMode, sourcePins: manifest.sourcePins });
   if (gate === "script-shotlist") return getReviewState(root, scriptReview);
-  if (manifest.audioMode === "voiceover") files.push(...await filesUnder(root, "assets/vo"), "assets/soundtrack.wav");
+  if (manifest.audioMode === "voiceover") {
+    files.push(...await filesUnder(root, "assets/vo"), "assets/soundtrack.wav");
+    if (config2.automaticSfx === true || config2.cues.length) {
+      files.push("assets/cues.json", ...new Set((await resolvedEffects(root, config2)).map((effect) => `assets/${effect.file}`)));
+    }
+  }
   const audioReview = await fingerprintReview(root, "audio", files, { previous: scriptReview.digest, audioMode: manifest.audioMode, voice: config2.voice });
   if (gate === "audio") return { ...await getReviewState(root, audioReview), required: manifest.audioMode === "voiceover" };
   const proofs = [...await filesUnder(root, "renders"), ...await filesUnder(root, "snapshots")];
@@ -22137,19 +22612,25 @@ async function validateExecution(workspace, project, step, quality) {
   const config2 = await configAt(root);
   for (const directory of ["assets", "compositions", "docs", ".hyperframes", "renders", "snapshots"]) await filesUnder(root, directory);
   for (const relative of ["index.html", "hyperframes.json"]) {
-    const file2 = import_node_path5.default.join(root, relative);
+    const file2 = import_node_path6.default.join(root, relative);
     try {
       await noLinks(file2);
-      if ((await (0, import_promises6.lstat)(file2)).nlink > 1) throw new Error(`Hard links are unsupported: ${relative}`);
+      if ((await (0, import_promises7.lstat)(file2)).nlink > 1) throw new Error(`Hard links are unsupported: ${relative}`);
     } catch (error62) {
       if (error62.code !== "ENOENT") throw error62;
     }
   }
-  external_exports.object({ paths: external_exports.object({ blocks: external_exports.literal("compositions"), components: external_exports.literal("compositions/components"), assets: external_exports.literal("assets") }).strict(), media: external_exports.object({ autoProxy: external_exports.literal(false) }).strict() }).strict().parse(await jsonFile(import_node_path5.default.join(root, "hyperframes.json")));
+  external_exports.object({ paths: external_exports.object({ blocks: external_exports.literal("compositions"), components: external_exports.literal("compositions/components"), assets: external_exports.literal("assets") }).strict(), media: external_exports.object({ autoProxy: external_exports.literal(false) }).strict() }).strict().parse(await jsonFile(import_node_path6.default.join(root, "hyperframes.json")));
   const script = (await readBounded(await confined(root, "docs/script.txt"), 256 * 1024)).toString("utf8");
   const lines = scriptLines(script);
   if (script.includes("Replace this line")) throw new Error("Write the actual script before running production steps.");
   if (lines.some((line) => Number(/^s(\d+)/.exec(line.id)[1]) > config2.scenes.length)) throw new Error("A narration prefix has no configured scene.");
+  const clipIds = new Set(lines.map((line) => line.id));
+  for (const id3 of Object.keys(config2.pacing.gapAfter ?? {})) {
+    if (!clipIds.has(id3) || id3 === lines.at(-1).id) throw new Error(`pacing.gapAfter must name a clip that has a following clip: ${id3}.`);
+  }
+  if (manifest.audioMode === "silent" && (config2.cues.length || config2.automaticSfx === true)) throw new Error("Explicit silent mode does not include sound effects.");
+  for (const cue of config2.cues) if (!clipIds.has(cue.shot)) throw new Error(`Sound cue names an unknown narration clip: ${cue.shot}.`);
   if (step !== "verify") {
     await requireGate(root, "script-shotlist");
     if (manifest.audioMode === "voiceover" && step !== "voiceover") await requireGate(root, "audio");
@@ -22162,7 +22643,7 @@ function processEnvironment(runtime, workspace, root) {
   for (const key of ["PATH", "SystemRoot", "WINDIR", "COMSPEC", "TEMP", "TMP", "HOME", "USERPROFILE", "LOCALAPPDATA", "APPDATA", "LANG"]) if (process.env[key]) env[key] = process.env[key];
   return { ...env, CI: "1", DO_NOT_TRACK: "1", HYPERFRAMES_NO_UPDATE_CHECK: "1", HYPERFRAMES_NO_AUTO_INSTALL: "1", HYPERFRAMES_NO_TELEMETRY: "1", HYPERFRAMES_BROWSER_PATH: runtime.browser, HYPERFRAMES_FFMPEG_PATH: runtime.ffmpeg, HYPERFRAMES_FFPROBE_PATH: runtime.ffprobe, PRODUCER_PLAYER_READY_TIMEOUT_MS: "170000", SCENE_MOTION_PROJECT_ROOT: root, SCENE_MOTION_WORKSPACE: workspace.sourceWorkspace, HF_HUB_OFFLINE: "1", TRANSFORMERS_OFFLINE: "1", PYTHONDONTWRITEBYTECODE: "1" };
 }
-async function run(command, args, cwd, env, context, timeout = 15 * 6e4) {
+async function run(command, args, cwd, env, context, timeout = 15 * 6e4, captureFrames = false) {
   if (context.signal.aborted) throw new Error("Job cancelled.");
   return new Promise((resolve2, reject) => {
     const child = (0, import_node_child_process.spawn)(command, args, { cwd, env, windowsHide: true, shell: false, detached: process.platform !== "win32", stdio: ["ignore", "pipe", "pipe"] });
@@ -22182,13 +22663,19 @@ async function run(command, args, cwd, env, context, timeout = 15 * 6e4) {
         }
       }
     };
-    child.stdout.on("data", capture);
+    let frames = "";
+    let frameBytes = 0;
+    child.stdout.on("data", (bytes) => {
+      if (!captureFrames) return capture(bytes);
+      frameBytes += bytes.length;
+      if (frameBytes <= 2 * 1024 * 1024) frames += bytes.toString("utf8");
+    });
     child.stderr.on("data", capture);
     const terminate = () => {
       cancelled = true;
       if (!child.pid) return;
       if (process.platform === "win32") {
-        const taskkill = import_node_path5.default.join(process.env.SystemRoot ?? "C:\\Windows", "System32", "taskkill.exe");
+        const taskkill = import_node_path6.default.join(process.env.SystemRoot ?? "C:\\Windows", "System32", "taskkill.exe");
         const killer = (0, import_node_child_process.spawn)(taskkill, ["/PID", String(child.pid), "/T", "/F"], { windowsHide: true, shell: false, stdio: "ignore" });
         killer.on("error", () => child.kill());
       } else {
@@ -22226,9 +22713,39 @@ async function run(command, args, cwd, env, context, timeout = 15 * 6e4) {
       if (timedOut) reject(new Error("Runtime step exceeded its time limit."));
       else if (cancelled) reject(new Error("Job cancelled."));
       else if (code !== 0) reject(new Error(`Runtime command failed (${code}). ${text3.slice(-3e3)}`));
-      else resolve2(text3);
+      else if (frameBytes > 2 * 1024 * 1024) reject(new Error("Frame or packet metadata exceeds the assembly verification limit."));
+      else if (captureFrames && text3.trim()) reject(new Error(`Could not read complete frame or packet metadata. ${text3.slice(-1e3)}`));
+      else resolve2(captureFrames ? frames : text3);
     });
   });
+}
+async function effectInputs(workspace, root, manifest, cues, python, env, context) {
+  const missing2 = [];
+  for (const file2 of new Set(cues.map((cue) => cue.file))) {
+    if (await optionalFile(root, `assets/${file2}`)) continue;
+    if (!ownedSounds.has(import_node_path6.default.posix.basename(file2, ".wav"))) throw new Error(`Supply the local WAV for this cue: assets/${file2}.`);
+    missing2.push(file2);
+  }
+  if (missing2.length) {
+    const pin = manifest.sourcePins.find((source) => source.path === sfxTool);
+    if (!pin) throw new Error(`The first-party SFX helper is not pinned. Supply the local WAV for assets/${missing2[0]} or start a new project with the full source library.`);
+    const helper = await confined(workspace.sourceWorkspace, sfxTool);
+    if (sha256(await readBounded(helper)) !== pin.sha256) throw new Error("The local SFX helper changed after scaffolding.");
+    const workDirectory = import_node_path6.default.join(root, ".scene-motion");
+    await noLinks(workDirectory);
+    const scratch = await (0, import_promises7.mkdtemp)(import_node_path6.default.join(workDirectory, "sfx-"));
+    try {
+      await run(python, [helper, "--out", scratch], root, env, context, 6e4);
+      for (const file2 of missing2) {
+        await writeSafe(root, `assets/${file2}`, await readBounded(await confined(scratch, import_node_path6.default.posix.basename(file2))), true);
+      }
+    } finally {
+      await noLinks(scratch);
+      const canonical = await (0, import_promises7.realpath)(scratch);
+      if (canonical === scratch && import_node_path6.default.dirname(canonical) === workDirectory) await (0, import_promises7.rm)(canonical, { recursive: true, force: true });
+    }
+  }
+  return Promise.all(cues.map((cue) => confined(root, `assets/${cue.file}`)));
 }
 async function preventNetworkInputs(root) {
   for (const file2 of ["index.html", ...await filesUnder(root, "compositions"), ...(await filesUnder(root, "assets")).filter((file3) => /\.(?:js|mjs|css|html)$/i.test(file3))]) {
@@ -22253,6 +22770,14 @@ async function probeVideo(file2, root, config2, audioMode, runtime, env, context
 }
 async function executeRuntimeJob(request, context) {
   const workspace = await openWorkspace({ workspace: request.sourceWorkspace, projectsRoot: request.projectsRoot, runtime: request.runtime });
+  const project = await projectRoot(workspace, request.project);
+  const production = await productionManifestAt(project);
+  if (production.adapter === ASSEMBLY_ADAPTER) {
+    const approved = await validateAssemblyStep(workspace, project, production, request.project, request.step, request);
+    const tools = await assemblyTools(workspace);
+    const env2 = { ...workerEnvironment(), PYTHONDONTWRITEBYTECODE: "1" };
+    return executeAssemblyStep(project, workspace, request.project, production, approved, tools, (command, args, timeout, captureFrames) => run(command, args, project, env2, context, timeout, captureFrames), context);
+  }
   const { root, manifest, config: config2, lines } = await validateExecution(workspace, request.project, request.step, request.quality);
   const runtime = await resolve(workspace);
   const env = processEnvironment(runtime, workspace, root);
@@ -22262,23 +22787,25 @@ async function executeRuntimeJob(request, context) {
   context.progress(0.05);
   if (request.step === "voiceover") {
     if (manifest.audioMode !== "voiceover") throw new Error("This project explicitly uses silent/manual timing.");
+    requireKokoroChannel(await planAt(root));
     await writeSafe(root, ".scene-motion/narration-input.txt", lines.map((line) => `[${line.id}] ${line.text}`).join("\n\n") + "\n");
     const pause = config2.voice.pause === void 0 ? [] : ["--pause", String(config2.voice.pause)];
-    await run(runtime.python, [await confined(workspace.sourceWorkspace, "audio/tts.py"), import_node_path5.default.join(root, ".scene-motion/narration-input.txt"), "--out", import_node_path5.default.join(root, "assets/vo"), "--voice", config2.voice.name, "--lang", config2.voice.lang, "--speed", String(config2.voice.speed), ...pause, "--engine", "kokoro", "--remote", "off", "--words"], root, env, context);
+    await run(runtime.python, [await confined(workspace.sourceWorkspace, "audio/tts.py"), import_node_path6.default.join(root, ".scene-motion/narration-input.txt"), "--out", import_node_path6.default.join(root, "assets/vo"), "--voice", config2.voice.name, "--lang", config2.voice.lang, "--speed", String(config2.voice.speed), ...pause, "--engine", "kokoro", "--remote", "off", "--words"], root, env, context);
     await kit(["timeline"]);
-    const vo = await jsonFile(await confined(root, "assets/vo/vo_timed.json"));
+    const vo = external_exports.object({ clips: external_exports.array(external_exports.object({ id: external_exports.string(), file: external_exports.string(), start: external_exports.number().min(0), duration: external_exports.number().positive() })).min(1).max(100) }).parse(await jsonFile(await confined(root, "assets/vo/vo_timed.json")));
     const timeline = JSON.parse((await readBounded(await confined(root, "assets/timeline.js"))).toString("utf8").slice("window.TL=".length).replace(/;\s*$/, ""));
+    const effects = await resolvedEffects(root, config2);
+    const mix = buildAudioMix(vo.clips, timeline.total, effects.map((effect) => ({ start: effect.time, gain: effect.gain })));
     const args = ["-hide_banner", "-loglevel", "warning", "-y"];
-    for (const clip of vo.clips) {
-      args.push("-i", await confined(root, `assets/vo/${relativeFile(clip.file)}`));
-    }
-    const mix = buildAudioMix(vo.clips, timeline.total);
-    args.push("-filter_complex", mix.filterGraph, "-map", "[mix]", "-ar", String(mix.sampleRate), "-c:a", "pcm_s16le", import_node_path5.default.join(root, "assets/soundtrack.wav"));
+    const voiceFiles = await Promise.all(vo.clips.map((clip) => confined(root, `assets/vo/${relativeFile(clip.file)}`)));
+    const sfxFiles = await effectInputs(workspace, root, manifest, effects, runtime.python, env, context);
+    for (const file2 of [...voiceFiles, ...sfxFiles]) args.push("-protocol_whitelist", "file", "-f", "wav", "-i", relativeFile(import_node_path6.default.relative(root, file2)));
+    args.push("-filter_complex", mix.filterGraph, "-map", "[mix]", "-ar", String(mix.sampleRate), "-c:a", "pcm_s16le", import_node_path6.default.join(root, "assets/soundtrack.wav"));
     await run(runtime.ffmpeg, args, root, env, context);
-    const audioProbe = JSON.parse(await run(runtime.ffprobe, ["-v", "error", "-select_streams", "a:0", "-show_entries", "stream=sample_rate,duration_ts,time_base", "-of", "json", import_node_path5.default.join(root, "assets/soundtrack.wav")], root, env, context, 2e4));
+    const audioProbe = JSON.parse(await run(runtime.ffprobe, ["-v", "error", "-select_streams", "a:0", "-show_entries", "stream=sample_rate,duration_ts,time_base", "-of", "json", import_node_path6.default.join(root, "assets/soundtrack.wav")], root, env, context, 2e4));
     const audio = audioProbe.streams[0];
     if (!audio || Number(audio.sample_rate) !== mix.sampleRate || audio.time_base !== `1/${mix.sampleRate}` || Number(audio.duration_ts) !== mix.expectedSamples) throw new Error("Mixed soundtrack sample count does not match the project timeline.");
-    return { voiceover: import_node_path5.default.join(root, "assets/vo/vo.json"), soundtrack: import_node_path5.default.join(root, "assets/soundtrack.wav"), next: "Review the actual audio and approve the current audio digest before building scenes." };
+    return { voiceover: import_node_path6.default.join(root, "assets/vo/vo.json"), soundtrack: import_node_path6.default.join(root, "assets/soundtrack.wav"), next: "Review the actual audio and approve the current audio digest before building scenes." };
   }
   if (request.step === "build") {
     if (manifest.audioMode === "silent") {
@@ -22295,7 +22822,7 @@ async function executeRuntimeJob(request, context) {
     await kit(["scenes"]);
     await kit(["timeline"]);
     await preventNetworkInputs(root);
-    return { index: import_node_path5.default.join(root, "index.html"), scenes: await filesUnder(root, "compositions") };
+    return { index: import_node_path6.default.join(root, "index.html"), scenes: await filesUnder(root, "compositions") };
   }
   await preventNetworkInputs(root);
   if (request.step === "check") {
@@ -22304,14 +22831,14 @@ async function executeRuntimeJob(request, context) {
   }
   if (request.step === "snapshot") {
     const times = external_exports.array(external_exports.number().min(0).max(600)).min(1).max(12).parse(request.times ?? [0, 1, 2]);
-    const output2 = import_node_path5.default.join(root, "snapshots", context.jobId);
-    await mkdirSafe(import_node_path5.default.dirname(output2));
+    const output2 = import_node_path6.default.join(root, "snapshots", context.jobId);
+    await mkdirSafe(import_node_path6.default.dirname(output2));
     await invoke(["snapshot", root, "--at", times.join(","), "--no-end", "--json", "--output", output2, "--timeout", "170000", "--no-browser-gpu"]);
     return { directory: output2, files: await filesUnder(root, `snapshots/${context.jobId}`) };
   }
   if (request.step === "render") {
-    const output2 = import_node_path5.default.join(root, "renders", `${context.jobId}.mp4`);
-    await mkdirSafe(import_node_path5.default.dirname(output2));
+    const output2 = import_node_path6.default.join(root, "renders", `${context.jobId}.mp4`);
+    await mkdirSafe(import_node_path6.default.dirname(output2));
     await invoke(["render", root, "--output", output2, "--quality", request.quality ?? "draft", "--workers", "1", "--fps", String(config2.format.fps), "--no-browser-gpu", "--player-ready-timeout", "170000"]);
     const report = await probeVideo(output2, root, config2, manifest.audioMode, runtime, env, context);
     await writeJson(root, `renders/${context.jobId}.json`, report);
